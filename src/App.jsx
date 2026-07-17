@@ -1120,6 +1120,8 @@ export default function App() {
 
   // Roadmap & WBS State
   const [activeWbsTab, setActiveWbsTab] = useState("all");
+  const [activeCanvasModalOpen, setActiveCanvasModalOpen] = useState(false);
+  const [activeNetworkModalOpen, setActiveNetworkModalOpen] = useState(false);
   
   // Contact Form & Modal State
   const [contactAudience, setContactAudience] = useState("municipality");
@@ -2150,6 +2152,79 @@ export default function App() {
                 </div>
               );
             })()}
+
+            {/* =====================================================================
+                OFFICIAL SOCIALLY ENGAGED PROJECT CANVAS (UNIVERSITÉ LAVAL V1)
+                ===================================================================== */}
+            <div className="mt-16 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-10 shadow-2xl relative overflow-hidden animate-fadeIn">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-8 border-b border-[#10B981]/20">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-[#064E3B] text-white flex items-center justify-center shadow-lg flex-shrink-0">
+                    <QrCode className="w-8 h-8 text-[#FDE68A]" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D97706] bg-[#D97706]/10 px-3 py-1 rounded-full block w-fit mb-1">
+                      Auditable Academic Framework • Université Laval (V1 - 13.7.2026)
+                    </span>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">
+                      Official Socially Engaged Project Canvas
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                  <a
+                    href="/Canvas (2).pdf"
+                    download="Socially_Engaged_Project_Canvas_V1.pdf"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
+                  >
+                    <span>📥 Download Original PDF (205 KB)</span>
+                  </a>
+                  <button
+                    onClick={() => setActiveCanvasModalOpen(true)}
+                    className="px-5 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#0B1E17] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
+                  >
+                    <span>🔍 Fullscreen High-Res Zoom</span>
+                  </button>
+                </div>
+              </div>
+
+              <div 
+                onClick={() => setActiveCanvasModalOpen(true)}
+                className="relative rounded-2xl overflow-hidden border-2 border-[#10B981]/30 bg-[#FAF8F5] cursor-pointer group shadow-inner max-h-[500px] flex items-center justify-center transition-all duration-300 hover:border-[#10B981]/60"
+              >
+                <img
+                  src="/canvas-highres.png"
+                  alt="Socially Engaged Project Canvas V1"
+                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
+                  <span className="px-6 py-3 rounded-full bg-white text-[#0B1E17] font-bold text-sm shadow-2xl flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    🔍 Click to open crystal-clear fullscreen interactive viewer
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-[#0F231C]/85 font-medium">
+                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
+                  <strong className="text-[#064E3B] block mb-0.5">🤝 Multi-Stakeholder Sync</strong>
+                  City arborists, sawmills, municipalities, designers & NGOs aligned.
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
+                  <strong className="text-[#064E3B] block mb-0.5">⚙️ Core Activities</strong>
+                  Authorisation, CRM, supply chain, tree removal & public storytelling.
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
+                  <strong className="text-[#064E3B] block mb-0.5">🎯 Target Audience</strong>
+                  Schools, parks, offices, bus stops & private conscious citizens.
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
+                  <strong className="text-[#064E3B] block mb-0.5">🔁 Continuity & Growth</strong>
+                  Regional pilot expanding to national and European circular hubs.
+                </div>
+              </div>
+            </div>
+
           </div>
 
         </div>
@@ -3425,6 +3500,64 @@ export default function App() {
               To guarantee seamless execution across European municipalities, our team (<strong className="text-[#064E3B] font-bold">Ade, Gagan, Tofael, Filip</strong>) has structured the initiative into 7 core WBS work packages and a lean volunteer setup budget.
             </p>
 
+            {/* =====================================================================
+                OFFICIAL PROJECT NETWORK DIAGRAM (CRITICAL PATH ANALYSIS - 39.9 WEEKS)
+                ===================================================================== */}
+            <div className="mt-10 mb-12 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-10 text-left shadow-2xl relative overflow-hidden animate-fadeIn">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-6 border-b border-[#10B981]/20">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0B1E17] text-white flex items-center justify-center shadow-lg flex-shrink-0">
+                    <Sparkles className="w-8 h-8 text-[#FDE68A]" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#059669] bg-[#ECFDF5] px-3 py-1 rounded-full block w-fit mb-1 border border-[#10B981]/30">
+                      Critical Path: 1 → 5 → 8 → 10 → 14 → 15 → 17 • Duration: 39.9 Weeks
+                    </span>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">
+                      Official CPA Project Network Diagram
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                  <a
+                    href="/Network Diagram (1).pdf"
+                    download="Project_Network_Diagram_CPA.pdf"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
+                  >
+                    <span>📥 Download Original PDF (481 KB)</span>
+                  </a>
+                  <button
+                    onClick={() => setActiveNetworkModalOpen(true)}
+                    className="px-5 py-2.5 rounded-xl bg-[#0B1E17] hover:bg-[#064E3B] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
+                  >
+                    <span>🔍 Fullscreen High-Res Zoom</span>
+                  </button>
+                </div>
+              </div>
+
+              <div 
+                onClick={() => setActiveNetworkModalOpen(true)}
+                className="relative rounded-2xl overflow-hidden border-2 border-[#10B981]/30 bg-[#FAF8F5] cursor-pointer group shadow-inner max-h-[460px] flex items-center justify-center transition-all duration-300 hover:border-[#10B981]/60"
+              >
+                <img
+                  src="/network-diagram-highres.png"
+                  alt="Project Network Diagram CPA"
+                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
+                  <span className="px-6 py-3 rounded-full bg-white text-[#0B1E17] font-bold text-sm shadow-2xl flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    🔍 Click to open crystal-clear fullscreen network viewer
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between text-xs text-[#0F231C]/80 bg-[#F4F8F5] p-4 rounded-xl border border-[#10B981]/20">
+                <span className="font-bold text-[#064E3B]">🚀 Zero Slack on Critical Path: Every key decision (NGO Reg → Municipal Auth → Sawmill → Manufacturing → Web/Media) directly controls project delivery.</span>
+                <span className="font-mono bg-white px-3 py-1 rounded-md border shadow-xs font-bold text-[#0B1E17]">Total Duration: 39.9 Weeks</span>
+              </div>
+            </div>
+
             {/* WBS Filter Tabs */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
               <button
@@ -4269,6 +4402,120 @@ export default function App() {
                 </button>
               </div>
             )}
+
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          HIGH-RESOLUTION PDF IMAGE LIGHTBOX: SOCIALLY ENGAGED PROJECT CANVAS
+          ===================================================================== */}
+      {activeCanvasModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
+          <div className="relative w-full max-w-6xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            
+            <div className="p-4 sm:p-6 bg-[#064E3B] text-white flex items-center justify-between gap-4 border-b border-[#10B981]/30">
+              <div>
+                <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#FBBF24] block">
+                  Université Laval V1 Framework (13.7.2026)
+                </span>
+                <h3 className="font-serif text-lg sm:text-2xl font-bold text-white mt-0.5">
+                  Socially Engaged Project Canvas: Second Life for Timber
+                </h3>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <a
+                  href="/Canvas (2).pdf"
+                  download="Socially_Engaged_Project_Canvas_V1.pdf"
+                  className="px-4 py-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md whitespace-nowrap"
+                >
+                  <span>📥 Download PDF (205 KB)</span>
+                </a>
+                <button
+                  onClick={() => setActiveCanvasModalOpen(false)}
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  aria-label="Close modal"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 sm:p-8 overflow-auto flex-1 bg-[#FAF8F5] flex items-center justify-center">
+              <img
+                src="/canvas-highres.png"
+                alt="Socially Engaged Project Canvas"
+                className="w-full h-auto max-w-none sm:max-w-full rounded-2xl shadow-xl border border-gray-200"
+              />
+            </div>
+
+            <div className="p-4 bg-white border-t border-gray-200 text-center text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-2 px-6">
+              <span>🔍 <strong>High-Resolution Vector Render:</strong> Zoom or scroll to inspect exact partner contributions, activities, and continuous impact metrics.</span>
+              <button
+                onClick={() => setActiveCanvasModalOpen(false)}
+                className="px-6 py-2 rounded-full bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors cursor-pointer"
+              >
+                Close View
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          HIGH-RESOLUTION PDF IMAGE LIGHTBOX: PROJECT NETWORK DIAGRAM (CPA)
+          ===================================================================== */}
+      {activeNetworkModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
+          <div className="relative w-full max-w-6xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            
+            <div className="p-4 sm:p-6 bg-[#0B1E17] text-white flex items-center justify-between gap-4 border-b border-[#10B981]/30">
+              <div>
+                <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#FBBF24] block">
+                  Critical Path Network Diagram (CPA) • Duration: 39.9 Weeks
+                </span>
+                <h3 className="font-serif text-lg sm:text-2xl font-bold text-white mt-0.5">
+                  Second Life Timber Implementation Network
+                </h3>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <a
+                  href="/Network Diagram (1).pdf"
+                  download="Project_Network_Diagram_CPA.pdf"
+                  className="px-4 py-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md whitespace-nowrap"
+                >
+                  <span>📥 Download PDF (481 KB)</span>
+                </a>
+                <button
+                  onClick={() => setActiveNetworkModalOpen(false)}
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  aria-label="Close modal"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 sm:p-8 overflow-auto flex-1 bg-[#FAF8F5] flex items-center justify-center">
+              <img
+                src="/network-diagram-highres.png"
+                alt="Critical Path Network Diagram"
+                className="w-full h-auto max-w-none sm:max-w-full rounded-2xl shadow-xl border border-gray-200"
+              />
+            </div>
+
+            <div className="p-4 bg-white border-t border-gray-200 text-center text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-2 px-6">
+              <span>🚀 <strong>Critical Path:</strong> 1 (Register NGO) → 5 (Municipal Auth) → 8 (Sawmill Partner) → 10 (Manufacturer) → 14 (Website) → 15 (Social Media) → 17 (Municipal Customers).</span>
+              <button
+                onClick={() => setActiveNetworkModalOpen(false)}
+                className="px-6 py-2 rounded-full bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors cursor-pointer"
+              >
+                Close View
+              </button>
+            </div>
 
           </div>
         </div>
