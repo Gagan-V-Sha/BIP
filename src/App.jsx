@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Info,
   Sparkles,
-  RefreshCw,
   Building2,
   Home,
   Wrench,
@@ -21,12 +20,7 @@ import {
   Pause,
   Menu,
   X,
-  HeartHandshake,
-  Users,
-  DollarSign,
-  Radio,
-  Newspaper,
-  Volume2
+  Users
 } from 'lucide-react';
 
 /* ==========================================================================
@@ -201,50 +195,6 @@ const JOURNEY_STAGES = [
   }
 ];
 
-const IMPACT_CARDS = [
-  {
-    title: "Social Impacts",
-    subtitle: "Empowering Communities & Building Stewardship",
-    color: "from-[#3A4D3A] to-[#243024]",
-    accent: "#D4B583",
-    icon: HeartHandshake,
-    points: [
-      { label: "Community Capacity Building", desc: "Integrates fragmented local stakeholders—municipal workers, arborists, sawmills, and designers—into one cohesive, circular value chain while transforming citizens from passive residents into active circular economy participants." },
-      { label: "Regional Economic Resilience", desc: "By localizing production and processing, the project retains economic value within the community, fostering regional self-sufficiency and reducing dependence on external timber supply chains." },
-      { label: "Educational Awareness & Stewardship", desc: "Shifting public perception of urban trees from 'disposable biomass' to 'valuable cultural and environmental capital' through the documented journey and story of each reclaimed tree." }
-    ],
-    targetMetric: "480+",
-    targetLabel: "Urban Trees Rescued & Transformed (2026–2028)"
-  },
-  {
-    title: "Economic Impacts",
-    subtitle: "Sustainable Revenue & Circular Micro-Economies",
-    color: "from-[#7D5C34] to-[#5C4224]",
-    accent: "#FAF8F5",
-    icon: RefreshCw,
-    points: [
-      { label: "New Municipal Economic Opportunity", desc: "Generates new revenue streams for city governments from urban timber removals while creating reliable manufacturing and processing contracts for local sawmills and design workshops." },
-      { label: "Balanced Cash Inflows", desc: "Revenue is generated through high-value timber and product sales, supplemented by external funding such as sponsorships, municipal sustainability grants, and EU circular development grants." },
-      { label: "Lean Outflows & Setup Structure", desc: "Operational setup (~€4.5k–€8.5k) is kept exceptionally low through founder volunteering during the initial setup phase until the NGO becomes financially self-sustaining." }
-    ],
-    targetMetric: "€4.5k–8.5k",
-    targetLabel: "Low-Cost Replicable Setup Model per Municipality"
-  },
-  {
-    title: "Environmental Impacts",
-    subtitle: "Carbon Storage & Cascading Wood Valorization",
-    color: "from-[#2C3A2C] to-[#1E281E]",
-    accent: "#E3A857",
-    icon: Trees,
-    points: [
-      { label: "Carbon Stock Conservation", desc: "Prevents the rapid atmospheric release of CO₂ that occurs during firewood combustion or wood chipping by locking sequestered carbon into long-lasting, high-value timber products." },
-      { label: "Cascading Use of Wood", desc: "Strictly adheres to the European principle of prioritizing high-value solid material reuse (furniture, civic seating) over low-value energy recovery (firewood/biomass)." },
-      { label: "Landfill & Waste Mitigation", desc: "Directly reduces municipal waste management burdens by diverting urban tree debris from landfills or disposal streams into productive public infrastructure." }
-    ],
-    targetMetric: "412,000 kg",
-    targetLabel: "CO₂ Retained in Long-Lived Products"
-  }
-];
 
 const WBS_PACKAGES = [
   {
@@ -322,14 +272,6 @@ const WBS_PACKAGES = [
   }
 ];
 
-const SETUP_BUDGET_ITEMS = [
-  { category: "NGO Registration & Legal Setup", min: 200, max: 400, notes: "Statutes, executive board filing, bank setup" },
-  { category: "Design Bank Development (Outsourced)", min: 1600, max: 3200, notes: "Commercial & public/community furniture CAD blueprints" },
-  { category: "Website & Branding", min: 600, max: 1200, notes: "Single-page interactive platform, passport tracking portal" },
-  { category: "Marketing & Public Relations", min: 400, max: 400, notes: "Regional newspaper outreach, podcast features, social assets" },
-  { category: "Partner Certification & Onboarding", min: 600, max: 1000, notes: "Auditing & certifying sawmills and master joiners" },
-  { category: "Contingency Fund (8 Months)", min: 1200, max: 2400, notes: "Operational buffer during initial setup & municipal onboarding" }
-];
 
 const PROVENANCE_PRODUCTS = [
   {
@@ -529,7 +471,15 @@ const READY_CATALOG_ITEMS = [
     carbon: "+318 kg CO₂e Permanently Locked",
     leadTime: "In Stock (Ready for Dispatch)",
     imageUrl: "/furniture/dining-suite.jpg",
-    desc: "Milled from storm-salvaged Vondelpark oak. Includes main dining table, matching 3-seater bench, and 4 high-back slatted chairs. Finished with natural matte bio-oil."
+    desc: "Milled from storm-salvaged Vondelpark oak. Includes main dining table, matching 3-seater bench, and 4 high-back slatted chairs. Finished with natural matte bio-oil.",
+    fellingStreet: "Vondelpark East Gate, Sector 4",
+    city: "Amsterdam Circular Hub",
+    fellingDate: "November 28, 2025",
+    fellingReason: "Severe Storm Damage Recovery (Storm Ciarán)",
+    treeAge: "~92 years (Est. 1933)",
+    sawmill: "Amstel Timber Guild",
+    maker: "Studio Hout & Staal (Master Joiner: S. van den Berg)",
+    gps: "52.3580° N, 4.8686° E"
   },
   {
     id: "cat-sofa",
@@ -542,7 +492,15 @@ const READY_CATALOG_ITEMS = [
     carbon: "+142 kg CO₂e Permanently Locked",
     leadTime: "In Stock (Ready for Dispatch)",
     imageUrl: "/furniture/sofa-set.jpg",
-    desc: "Handcrafted from Paris linden logs with curved barrel joinery and high-density foam cushions in golden honey velvet. Includes matching coffee table."
+    desc: "Handcrafted from Paris linden logs with curved barrel joinery and high-density foam cushions in golden honey velvet. Includes matching coffee table.",
+    fellingStreet: "Boulevard de la Bastille, Sector 11",
+    city: "Paris Metropolitan Region",
+    fellingDate: "October 14, 2025",
+    fellingReason: "Metro Line 15 Station Excavation",
+    treeAge: "~68 years (Est. 1957)",
+    sawmill: "Seine Urban Sawmill & Solar Kiln",
+    maker: "Atelier Bois Urbain (Master Joiner: L. Moreau)",
+    gps: "48.8512° N, 2.3688° E"
   },
   {
     id: "cat-lounge",
@@ -555,7 +513,15 @@ const READY_CATALOG_ITEMS = [
     carbon: "+186 kg CO₂e Permanently Locked",
     leadTime: "In Stock (Ready for Dispatch)",
     imageUrl: "/furniture/lounge-suite.jpg",
-    desc: "Ergonomic slatted frame seating set with integrated side magazine/book storage pockets, paired with a double-tier slatted low table from Berlin field elm."
+    desc: "Ergonomic slatted frame seating set with integrated side magazine/book storage pockets, paired with a double-tier slatted low table from Berlin field elm.",
+    fellingStreet: "Karl-Marx-Allee, Friedrichshain",
+    city: "Berlin Urban Canopy",
+    fellingDate: "January 19, 2026",
+    fellingReason: "Preventative Canopy Thinning & Solar Access",
+    treeAge: "~54 years (Est. 1972)",
+    sawmill: "Spree Woodcraft & Solar Kiln",
+    maker: "Kindergarten Design Kollektiv",
+    gps: "52.5168° N, 13.4350° E"
   },
   {
     id: "cat-credenza",
@@ -568,7 +534,15 @@ const READY_CATALOG_ITEMS = [
     carbon: "+164 kg CO₂e Permanently Locked",
     leadTime: "Made to Order (3 Weeks)",
     imageUrl: "/furniture/credenza.webp",
-    desc: "Architectural low credenza featuring sliding slatted tambour doors and open central shelving revealing the London Plane's dramatic flecked ray figure."
+    desc: "Architectural low credenza featuring sliding slatted tambour doors and open central shelving revealing the London Plane's dramatic flecked ray figure.",
+    fellingStreet: "Piazza della Repubblica, Centro",
+    city: "Milan Regional Pilot",
+    fellingDate: "February 04, 2026",
+    fellingReason: "Root Rot Hazard Mitigation",
+    treeAge: "~76 years (Est. 1950)",
+    sawmill: "Lombardi Eco-Mill",
+    maker: "Master Joiner Marco Rossi & Apprentices",
+    gps: "45.4780° N, 9.1980° E"
   },
   {
     id: "cat-bookshelf",
@@ -581,7 +555,15 @@ const READY_CATALOG_ITEMS = [
     carbon: "+198 kg CO₂e Permanently Locked",
     leadTime: "In Stock (Ready for Dispatch)",
     imageUrl: "/furniture/bookshelf.webp",
-    desc: "Freestanding open architectural shelving unit with alternating staggered vertical dividers. Ideal for residential living rooms, offices, and libraries."
+    desc: "Freestanding open architectural shelving unit with alternating staggered vertical dividers. Ideal for residential living rooms, offices, and libraries.",
+    fellingStreet: "Rue de Rivoli, Sector 4",
+    city: "Paris Metropolitan Region",
+    fellingDate: "March 11, 2026",
+    fellingReason: "Ash Dieback Containment & Canopy Renewal",
+    treeAge: "~62 years (Est. 1964)",
+    sawmill: "Seine Urban Sawmill & Solar Kiln",
+    maker: "Atelier Bois Urbain (Master Joiner: L. Moreau)",
+    gps: "48.8566° N, 2.3522° E"
   },
   {
     id: "cat-sculptural",
@@ -594,7 +576,15 @@ const READY_CATALOG_ITEMS = [
     carbon: "+68 kg CO₂e Permanently Locked",
     leadTime: "In Stock (Ready for Dispatch)",
     imageUrl: "/furniture/sculptural-table.webp",
-    desc: "Sculptural geometric hourglass end table carved from a single heartwood walnut trunk section. Finished with 4 coats of raw tung oil."
+    desc: "Sculptural geometric hourglass end table carved from a single heartwood walnut trunk section. Finished with 4 coats of raw tung oil.",
+    fellingStreet: "Prinsengracht Canal West",
+    city: "Amsterdam Circular Hub",
+    fellingDate: "April 02, 2026",
+    fellingReason: "Canal Quay Wall Stabilization",
+    treeAge: "~84 years (Est. 1942)",
+    sawmill: "Amstel Timber Guild",
+    maker: "Studio Hout & Staal (Master Joiner: S. van den Berg)",
+    gps: "52.3676° N, 4.8833° E"
   }
 ];
 
@@ -647,88 +637,8 @@ const STUDIO_FINISHES = [
   }
 ];
 
-const STAKEHOLDER_PANELS = {
-  municipalities: {
-    title: "Municipalities & Public Institutions",
-    subtitle: "Transform urban forestry removals into circular civic infrastructure",
-    icon: Building2,
-    badge: "SDG 11 & EU Green Deal Partner",
-    gives: [
-      { title: "Access to Felled Urban Trees", desc: "Notification to SLT logistics when healthy standing trees are scheduled for removal due to infrastructure works, disease control, or safety risks." },
-      { title: "Logging & Provenance Permissions", desc: "Allowing our felling arborists and field technicians to affix digital NFC tracking tags and record historical street coordinates." },
-      { title: "Circular Procurement Commitment", desc: "Allocating a percentage of municipal school, office, or park furniture budgets to repurchase finished pieces crafted from their own city trees via our Public Design Bank." }
-    ],
-    gets: [
-      { title: "Zero Tipping & Disposal Costs", desc: "Immediate savings on biomass transport, landfill fees, and chipping expenses for quality urban logs." },
-      { title: "Documented Climate & SDG Metrics", desc: "Auditable CO₂ retention certificates and circular economy reporting data directly aligned with EU Green Deal compliance." },
-      { title: "High-Impact Civic Pride", desc: "Public spaces furnished with stunning, durable pieces carrying brass QR plaques that tell citizens the exact street origin of their furniture." }
-    ],
-    ctaText: "Request the Municipal Partnership Handbook",
-    ctaAction: "municipality"
-  },
-  homeowners: {
-    title: "Private Homeowners & Estates",
-    subtitle: "A tree-removal service where your cherished tree gains a second life",
-    icon: Home,
-    badge: "Free Wood Assessment Service",
-    gives: [
-      { title: "Tree Removal Notification", desc: "Contacting SLT or our certified arborist network before taking down a mature hardwood tree (Oak, Elm, Ash, Maple, Walnut, Linden) on your property." },
-      { title: "Log Salvage Access", desc: "Allowing our specialized boom truck or low-impact salvage trailer to collect the main trunk sections cleanly after felling." }
-    ],
-    gets: [
-      { title: "Offset Removal Costs or Timber Credit", desc: "Depending on log quality and species, receive a direct discount on your arborist felling invoice or a credit toward custom furniture." },
-      { title: "Heirloom Custom Furniture Option", desc: "First right of refusal to have our regional master joiners craft a custom dining table, mantelpiece, or garden bench from your very own tree." },
-      { title: "Permanent Digital Passport", desc: "An official heirloom certificate recording the exact felling date and GPS coordinates where your family tree stood for decades." }
-    ],
-    ctaText: "Book a Free Homeowner Tree Assessment",
-    ctaAction: "homeowner"
-  },
-  makers: {
-    title: "Regional Sawmills & Master Makers",
-    subtitle: "Join our accredited urban timber supply chain & design guild",
-    icon: Wrench,
-    badge: "Accredited Artisan Guild",
-    gives: [
-      { title: "Precision Milling & Solar Drying", desc: "(Sawmills) High-standard band-sawing with metal detection and moisture-controlled solar kiln seasoning of urban hardwood logs." },
-      { title: "Master Craftsmanship & Joinery", desc: "(Makers) Designing and building high-durability furniture adhering to SLT VOC-free, repairable, and circular design standards using our Commercial & Public Design Banks." },
-      { title: "Chain of Custody Maintenance", desc: "Logging slab dimensions, moisture percentages, and finished piece serial numbers into the SLT digital tracking portal." }
-    ],
-    gets: [
-      { title: "Guaranteed High-Value Raw Timber", desc: "Consistent, locally sourced hardwood slabs with compelling backstory—free from international import tariffs and shipping delays." },
-      { title: "Direct Public & Corporate Contracts", desc: "Access to lucrative municipal procurement orders, school district fit-outs, and eco-conscious private architectural commissions." },
-      { title: "Brand Differentiation & Storytelling", desc: "Use of the official 'Second Life for Trees' quality seal, digital passports, and inclusion in our pan-European circular design directory." }
-    ],
-    ctaText: "Apply to Join the Sawmill & Maker Network",
-    ctaAction: "maker"
-  }
-};
 
-const SDG_ALIGNMENT = [
-  {
-    number: "11",
-    title: "Sustainable Cities & Communities",
-    desc: "Safeguarding civic tree heritage and upgrading urban green spaces with long-lasting, locally manufactured public infrastructure.",
-    color: "#FD9D24"
-  },
-  {
-    number: "12",
-    title: "Responsible Consumption & Production",
-    desc: "Implementing zero-waste cascading wood valorization—moving from linear wood disposal to closed-loop regional manufacturing.",
-    color: "#BF8B2E"
-  },
-  {
-    number: "13",
-    title: "Climate Action",
-    desc: "Locking atmospheric biogenic carbon in durable wood products for decades, preventing immediate CO₂ emissions from incineration.",
-    color: "#3F7E44"
-  },
-  {
-    number: "15",
-    title: "Life on Land",
-    desc: "Promoting sustainable urban canopy stewardship, tree health monitoring, and biodiversity valorization across municipalities.",
-    color: "#56C02B"
-  }
-];
+
 
 const TEAM_MEMBERS = [
   {
@@ -1332,22 +1242,17 @@ export default function App() {
   // Journey Section State
   const [activeStage, setActiveStage] = useState(0);
   const [autoPlayJourney, setAutoPlayJourney] = useState(false);
-  
-  // Provenance Gallery State
-  const [categoryFilter, setCategoryFilter] = useState("All");
-  const [expandedPassportId, setExpandedPassportId] = useState(null);
+  const [showRealLifeExample, setShowRealLifeExample] = useState(true);
   
   // Stakeholder Section State
-  const [activeStakeholder, setActiveStakeholder] = useState("municipalities");
+  const [activeStakeholderMatrixModalOpen, setActiveStakeholderMatrixModalOpen] = useState(false);
 
   // Impact Section State (Economic vs Sustainability Graphs)
   const [activeImpactTab, setActiveImpactTab] = useState("all"); // 'all' | 'economic' | 'sustainability'
 
   // Roadmap & WBS State
   const [activeWbsTab, setActiveWbsTab] = useState("all");
-  const [activeCanvasModalOpen, setActiveCanvasModalOpen] = useState(false);
   const [activeNetworkModalOpen, setActiveNetworkModalOpen] = useState(false);
-  const [networkInlineZoom, setNetworkInlineZoom] = useState("readable"); // 'fit' | 'readable' | 'detail' | 'ultra'
   
   // Contact Form & Modal State
   const [contactAudience, setContactAudience] = useState("municipality");
@@ -1416,11 +1321,17 @@ export default function App() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [activeStudioTab, categoryFilter, activeWbsTab]);
+  }, [activeStudioTab, activeWbsTab]);
 
   // Smooth Scroll Helper
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
+    if (id === 'provenance') {
+      setActiveStudioTab('catalog');
+      const element = document.getElementById('studio');
+      if (element) element.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -1435,10 +1346,6 @@ export default function App() {
       setFormData({ name: "", email: "", organization: "", city: "", treeSpecies: "", message: "" });
     }, 5000);
   };
-
-  const filteredProducts = categoryFilter === "All"
-    ? PROVENANCE_PRODUCTS
-    : PROVENANCE_PRODUCTS.filter(p => p.category === categoryFilter);
 
   const filteredWbs = activeWbsTab === "all"
     ? WBS_PACKAGES
@@ -1592,7 +1499,6 @@ export default function App() {
               {/* CTA 1: Municipalities */}
               <button
                 onClick={() => {
-                  setActiveStakeholder('municipalities');
                   setContactAudience('municipality');
                   scrollToSection('stakeholders');
                 }}
@@ -1907,65 +1813,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* PART 3: Detailed UN SDG Targets Box (Deep Dive on first page) */}
-          <div data-flow="up" className="flow-reveal-up bg-gradient-to-br from-[#064E3B] via-[#0B1E17] to-[#042F2E] text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-[#10B981]/40">
-            <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
-              <span className="text-xs uppercase font-bold tracking-widest text-[#FBBF24] bg-white/10 px-4 py-1.5 rounded-full border border-white/20">
-                Detailed Policy Breakdown
-              </span>
-              <h3 className="font-serif text-2xl sm:text-4xl font-bold text-white mt-3 mb-2">
-                Auditable SDG & European Green Deal Metrics
-              </h3>
-              <p className="text-xs sm:text-sm text-[#ECFDF5]/80">
-                Shifting urban biomass from thermal energy recovery (incineration) to permanent biogenic carbon storage in civic furniture.
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
-              {SDG_ALIGNMENT.map((sdg) => (
-                <div
-                  key={sdg.number}
-                  className="bg-white/10 backdrop-blur-xl rounded-2xl p-5 border border-white/15 flex flex-col justify-between hover:border-[#FBBF24]/60 transition-all duration-300 transform hover:-translate-y-1"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span 
-                        className="w-11 h-11 rounded-xl flex items-center justify-center font-mono text-lg font-extrabold text-white shadow-md"
-                        style={{ backgroundColor: sdg.color }}
-                      >
-                        {sdg.number}
-                      </span>
-                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#FDE68A] bg-black/30 px-2 py-0.5 rounded">UN Target</span>
-                    </div>
-                    <h4 className="font-serif text-base font-bold text-white mb-1.5">
-                      {sdg.title}
-                    </h4>
-                    <p className="text-[11px] text-[#ECFDF5]/80 leading-relaxed">
-                      {sdg.desc}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-2.5 border-t border-white/15 flex items-center gap-1.5 text-[10px] text-[#FBBF24] font-bold">
-                    <CheckCircle2 className="w-3 h-3 text-[#10B981]" />
-                    <span>Auditable Indicator</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Cascading Principle Bottom Strip inside the First Page box */}
-            <div className="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#ECFDF5] relative z-10">
-              <div className="flex items-center gap-3">
-                <Award className="w-6 h-6 text-[#FBBF24] flex-shrink-0" />
-                <span>We adhere strictly to the European Cascading Principle for Wood: solid wood products first, repair second, clean energy only as absolute last resort.</span>
-              </div>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="px-5 py-2.5 rounded-full bg-[#FBBF24] text-[#0B1E17] font-bold hover:bg-white transition-all flex-shrink-0 cursor-pointer shadow-md text-xs"
-              >
-                Inquire on Policy Brief
-              </button>
-            </div>
-          </div>
 
         </div>
 
@@ -2041,12 +1889,12 @@ export default function App() {
                     </span>
                     {isSelected && <Check className="w-4 h-4 text-[#FBBF24]" />}
                   </div>
-                  <span className={`font-serif font-bold text-sm sm:text-base line-clamp-1 ${
+                  <span className={`font-serif font-bold text-sm sm:text-base leading-tight break-words ${
                     isSelected ? 'text-white' : 'text-[#0B1E17]'
                   }`}>
                     {stage.title.split('. ')[1]}
                   </span>
-                  <span className={`text-xs mt-1 font-medium line-clamp-1 ${
+                  <span className={`text-xs mt-1.5 font-semibold leading-snug break-words ${
                     isSelected ? 'text-[#A7F3D0]' : 'text-[#D97706]'
                   }`}>
                     {stage.stat}
@@ -2168,6 +2016,196 @@ export default function App() {
             );
           })()}
 
+          {/* =================================================================
+              REAL-LIFE IMPLEMENTATION EXAMPLE TOGGLE & SHOWCASE (Frankfurt am Main)
+              ================================================================= */}
+          <div className="mt-16 pt-10 border-t-2 border-[#10B981]/20 text-center">
+            <span className="text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25 block w-max mx-auto mb-4">
+              From Concept To Reality
+            </span>
+            
+            <button
+              type="button"
+              onClick={() => setShowRealLifeExample(!showRealLifeExample)}
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#064E3B] via-[#0F231C] to-[#064E3B] hover:from-[#0B1E17] hover:to-[#10B981] text-white font-serif font-bold text-lg sm:text-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border-2 border-[#FBBF24]/40"
+            >
+              <span className="text-2xl animate-bounce">🏙️</span>
+              <span>{showRealLifeExample ? "Real-Life Example: Frankfurt am Main" : "📍 View Real-Life Example: Frankfurt am Main & Regional Partners"}</span>
+              <span className="text-xs uppercase bg-[#FBBF24] text-[#0B1E17] px-3 py-1 rounded-full font-mono font-extrabold ml-2">
+                Case Study
+              </span>
+            </button>
+            <p className="text-xs text-[#0F231C]/70 mt-2 max-w-xl mx-auto font-medium">
+              See how the 5-stage urban circular timber model is actively operationalized with exact city demographics and verified regional partners in Germany.
+            </p>
+          </div>
+
+          {showRealLifeExample && (
+            <div className="mt-10 glass-panel bg-white/95 rounded-3xl border-2 border-[#10B981]/35 shadow-2xl p-6 sm:p-12 relative overflow-hidden animate-fadeIn">
+              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[#10B981]/10 via-[#F59E0B]/10 to-transparent rounded-bl-full pointer-events-none" />
+
+              <div className="text-center max-w-3xl mx-auto mb-12 pb-8 border-b border-gray-200">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] text-[#064E3B] text-xs font-bold uppercase tracking-wider mb-3 border border-[#10B981]/30">
+                  <MapPin className="w-4 h-4 text-[#D97706]" />
+                  <span>Real-Life Implementation Showcase</span>
+                </div>
+                <h3 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17]">
+                  The Location & Regional Partners
+                </h3>
+                <p className="text-sm sm:text-base text-[#0F231C]/80 mt-3 leading-relaxed">
+                  Demonstrating the exact journey of a tree through our active pilot city of <strong>Frankfurt am Main</strong> alongside our dedicated local logistics, sawmill, and manufacturing partners.
+                </p>
+              </div>
+
+              {/* PART 1: THE LOCATION (Frankfurt am Main) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 pb-16 border-b-2 border-gray-100">
+                <div className="lg:col-span-5 space-y-6 text-left">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#D97706] block mb-1">
+                      Implementation City Context
+                    </span>
+                    <h4 className="font-serif text-3xl sm:text-4xl font-extrabold text-[#0B1E17]">
+                      Frankfurt am Main
+                    </h4>
+                  </div>
+
+                  <div className="space-y-5">
+                    <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-gray-200 shadow-xs flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#064E3B] text-[#FBBF24] flex items-center justify-center font-mono font-bold text-xl flex-shrink-0 shadow-md">
+                        👥
+                      </div>
+                      <div>
+                        <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#0B1E17] block leading-none">
+                          806,000
+                        </span>
+                        <span className="text-xs font-semibold text-[#0F231C]/70 mt-1 block">
+                          Residents
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-gray-200 shadow-xs flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#10B981] text-white flex items-center justify-center font-mono font-bold text-xl flex-shrink-0 shadow-md">
+                        🌳
+                      </div>
+                      <div>
+                        <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#064E3B] block leading-none">
+                          ~230,000
+                        </span>
+                        <span className="text-xs font-semibold text-[#0F231C]/70 mt-1 block">
+                          Approximately 230,000 urban trees across city boundaries
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-[#FFFBEB] border border-[#F59E0B]/30 shadow-xs flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#D97706] text-white flex items-center justify-center font-mono font-bold text-xl flex-shrink-0 shadow-md">
+                        ⚠️
+                      </div>
+                      <div>
+                        <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#D97706] block leading-none">
+                          4,500 – 5,000
+                        </span>
+                        <span className="text-xs font-bold text-[#0B1E17] mt-1 block">
+                          Urban trees lost by the city annually (storm, disease, age)
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="relative rounded-3xl overflow-hidden border-4 border-[#10B981]/20 shadow-xl group bg-gray-100">
+                    <img
+                      src="/example-location.png"
+                      alt="The location: Frankfurt am Main Implementation City Context"
+                      className="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-500"
+                    />
+                    <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-md text-white text-[10px] px-3 py-1.5 rounded-lg font-mono">
+                      Official Slide View • Frankfurt am Main
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* PART 2: OUR PARTNERS (Trebert, Taunus Sägewerk, TEAM 7) */}
+              <div className="space-y-8">
+                <div className="text-left">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#064E3B] block mb-1">
+                    Regional Circular Value Chain
+                  </span>
+                  <h4 className="font-serif text-3xl sm:text-4xl font-extrabold text-[#0B1E17]">
+                    Our partners
+                  </h4>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Partner 1: Logistics */}
+                  <div className="p-6 rounded-3xl bg-[#FAF8F5] border-l-4 border-l-[#D97706] border border-gray-200 shadow-md flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#D97706] block mb-1">
+                        Logistics Partner
+                      </span>
+                      <h5 className="font-serif font-bold text-2xl text-[#0B1E17] mb-3">
+                        Trebert Holztransporte
+                      </h5>
+                      <p className="text-xs text-[#0F231C]/80 leading-relaxed mb-4">
+                        Specialized urban timber transport equipped with heavy-duty cranes (`MAN` logging fleets) to safely extract and haul felled city trees directly to certified local processing sites without damaging civic infrastructure.
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between text-[11px] font-bold text-[#064E3B]">
+                      <span>Role: Urban Extraction & Transport</span>
+                      <span className="bg-[#ECFDF5] px-2 py-0.5 rounded-md border border-[#10B981]/25">✓ Verified</span>
+                    </div>
+                  </div>
+
+                  {/* Partner 2: Processing */}
+                  <div className="p-6 rounded-3xl bg-[#FAF8F5] border-l-4 border-l-[#10B981] border border-gray-200 shadow-md flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#059669] block mb-1">
+                        Processing Partner
+                      </span>
+                      <h5 className="font-serif font-bold text-2xl text-[#0B1E17] mb-3">
+                        Taunus Sägewerk
+                      </h5>
+                      <p className="text-xs text-[#0F231C]/80 leading-relaxed mb-4">
+                        Regional master sawmill operating custom bandsaws optimized for large urban hardwood logs. Manages precision slabbing, grading, and solar kiln seasoning to achieve optimal moisture content (`8–10%`) for fine furniture.
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between text-[11px] font-bold text-[#064E3B]">
+                      <span>Role: Custom Milling & Kiln Drying</span>
+                      <span className="bg-[#ECFDF5] px-2 py-0.5 rounded-md border border-[#10B981]/25">✓ Verified</span>
+                    </div>
+                  </div>
+
+                  {/* Partner 3: Manufacturing */}
+                  <div className="p-6 rounded-3xl bg-[#FAF8F5] border-l-4 border-l-[#064E3B] border border-gray-200 shadow-md flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#064E3B] block mb-1">
+                        Manufacturing Partners
+                      </span>
+                      <h5 className="font-serif font-bold text-2xl text-[#0B1E17] mb-1">
+                        TEAM 7 Frankfurt
+                      </h5>
+                      <span className="text-xs font-semibold text-[#D97706] block mb-3">
+                        Möbel nach Maß & Mainwerk - Die Offene Holzwerkstatt
+                      </span>
+                      <p className="text-xs text-[#0F231C]/80 leading-relaxed mb-4">
+                        Master joinery and open woodworking workshops turning seasoned Frankfurt timber into solid wood dining tables, municipal seating, and library installations utilizing 100% natural, VOC-free organic oils.
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between text-[11px] font-bold text-[#064E3B]">
+                      <span>Role: Joinery & Product Assembly</span>
+                      <span className="bg-[#ECFDF5] px-2 py-0.5 rounded-md border border-[#10B981]/25">✓ Verified</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          )}
+
         </div>
 
         {/* Organic Flow SVG Wave Divider transitioning into Stakeholders (#stakeholders) */}
@@ -2194,6 +2232,21 @@ export default function App() {
             <p data-flow="up" className="flow-reveal-up flow-delay-200 text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
               Our non-profit initiative acts as the connective tissue joining municipalities, environmental advocates, communities, and regional sawmills into one transparent circular value chain.
             </p>
+          </div>
+
+          {/* Interactive Button to Open High-Quality Stakeholder Cooperation Matrix */}
+          <div data-flow="up" className="flow-reveal-up flow-delay-250 mb-14 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setActiveStakeholderMatrixModalOpen(true)}
+              className="px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-[#064E3B] via-[#0B1E17] to-[#064E3B] hover:from-[#0B1E17] hover:to-[#10B981] text-white font-serif font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl shadow-[#064E3B]/35 transition-all flex items-center justify-center gap-3 cursor-pointer transform hover:-translate-y-1 border border-[#10B981]/40 group"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[#FBBF24] text-[#0B1E17] flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
+                ⚡
+              </div>
+              <span className="font-bold text-white text-sm sm:text-base">Click to Open Map</span>
+              <ArrowRight className="w-5 h-5 text-[#FDE68A] group-hover:translate-x-1 transition-transform ml-1" />
+            </button>
           </div>
 
           {/* PART 1: 4 Beneficiaries Grid (From Image 1) */}
@@ -2261,313 +2314,107 @@ export default function App() {
 
           </div>
 
-          {/* PART 2: Interactive Exchange Panels (Detailed Input vs Output Tabs) */}
-          <div data-flow="up" className="flow-reveal-up mb-8">
-            <div className="text-center mb-8">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#064E3B] font-bold block mb-2">Deep Dive Interactive Matrix</span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">What Each Partner Gives & Gets</h3>
-              
-              <div className="mt-6 inline-flex p-2 rounded-2xl bg-white/80 backdrop-blur-md border border-[#10B981]/25 shadow-md max-w-full overflow-x-auto gap-2">
-                {[
-                  { id: "municipalities", label: "For Municipalities", icon: Building2 },
-                  { id: "homeowners", label: "For Homeowners", icon: Home },
-                  { id: "makers", label: "For Sawmills & Makers", icon: Wrench }
-                ].map((tab) => {
-                  const TabIcon = tab.icon;
-                  const isSelected = activeStakeholder === tab.id;
-                  return (
+
+
+
+            {/* =====================================================================
+                WORK BREAKDOWN STRUCTURE (WBS) & PROJECT SETUP BUDGET (2ND IMAGE IN ITS PLACE)
+                ===================================================================== */}
+            <div id="roadmap" className="mt-16 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-12 text-left shadow-2xl relative overflow-hidden animate-fadeIn">
+              <div className="text-center max-w-3xl mx-auto mb-10">
+                <span className="text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25">
+                  Implementation Blueprint & CPA Network
+                </span>
+                <h3 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B1E17] mt-3 mb-3">
+                  Work Breakdown Structure & Setup Budget
+                </h3>
+                <p className="text-sm sm:text-base text-[#0F231C]/80 leading-relaxed">
+                  To guarantee seamless execution across European municipalities, our team (<strong className="text-[#064E3B] font-bold">Ade, Gagan, Tofael, Filip</strong>) has structured the initiative into 7 core WBS work packages and a lean volunteer setup budget.
+                </p>
+
+                {/* Interactive Button to Open Project Network Diagram (CPA) */}
+                <div className="mt-6 mb-4 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setActiveNetworkModalOpen(true)}
+                    className="px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-[#0B1E17] via-[#064E3B] to-[#0B1E17] hover:from-[#064E3B] hover:to-[#10B981] text-white font-serif font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl shadow-[#064E3B]/35 transition-all flex items-center justify-center gap-3.5 cursor-pointer transform hover:-translate-y-1 border border-[#10B981]/40 group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#FDE68A] text-[#0B1E17] flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
+                      📊
+                    </div>
+                    <div className="text-left">
+                      <span className="block text-[10px] sm:text-xs uppercase tracking-wider font-mono text-[#FBBF24] font-extrabold">Critical Path Analysis (CPA) • 39.9 Weeks</span>
+                      <span className="block font-bold text-white text-sm sm:text-base">Click to Open Official Project Network Diagram</span>
+                    </div>
+                    <ArrowRight className="w-5 h-5 text-[#FDE68A] group-hover:translate-x-1 transition-transform ml-2" />
+                  </button>
+                </div>
+
+                {/* WBS Filter Tabs */}
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    onClick={() => setActiveWbsTab("all")}
+                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border ${
+                      activeWbsTab === "all"
+                        ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-[#10B981] shadow-lg shadow-[#064E3B]/25 -translate-y-0.5'
+                        : 'glass-card bg-white/80 text-[#0B1E17] hover:bg-white border-[#10B981]/25 hover:border-[#10B981]/50'
+                    }`}
+                  >
+                    All 7 WBS Packages
+                  </button>
+                  {WBS_PACKAGES.map((pkg) => (
                     <button
-                      key={tab.id}
-                      onClick={() => setActiveStakeholder(tab.id)}
-                      className={`px-5 py-3 rounded-xl font-serif font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-                        isSelected
-                          ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white shadow-lg shadow-[#064E3B]/25'
-                          : 'text-[#0B1E17] hover:text-[#064E3B] hover:bg-[#10B981]/10'
+                      key={pkg.id}
+                      onClick={() => setActiveWbsTab(pkg.id)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border ${
+                        activeWbsTab === pkg.id
+                          ? 'bg-gradient-to-r from-[#D97706] to-[#B45309] text-white border-[#FDE68A] shadow-md -translate-y-0.5'
+                          : 'glass-card bg-white/80 text-[#0B1E17] hover:bg-white border-[#10B981]/25 hover:border-[#10B981]/50'
                       }`}
                     >
-                      <TabIcon className={`w-4 h-4 ${isSelected ? 'text-[#FDE68A]' : 'text-[#059669]'}`} />
-                      <span>{tab.label}</span>
+                      {pkg.title.split('. ')[1]}
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {(() => {
-              const panel = STAKEHOLDER_PANELS[activeStakeholder];
-              const PanelIcon = panel.icon;
-              return (
-                <div className="glass-panel bg-white/90 backdrop-blur-2xl rounded-3xl border-2 border-[#10B981]/25 p-8 sm:p-12 shadow-2xl animate-fadeIn">
-                  
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-[#10B981]/20">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D97706] to-[#B45309] text-white flex items-center justify-center shadow-lg flex-shrink-0">
-                        <PanelIcon className="w-8 h-8" />
+              {/* WBS Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                {filteredWbs.map((pkg) => (
+                  <div
+                    key={pkg.id}
+                    className="glass-card bg-white/90 rounded-3xl p-6 border border-[#10B981]/25 shadow-md hover:shadow-xl flex flex-col justify-between transition-all duration-400 transform hover:-translate-y-1.5 group"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className={`text-xs font-bold px-3 py-1 rounded-full ${pkg.color} shadow-2xs`}>
+                          {pkg.activitiesCount}
+                        </span>
+                        <span className="text-xs font-mono font-bold text-[#059669]">
+                          Package 0{pkg.id}
+                        </span>
                       </div>
-                      <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#D97706] block">{panel.badge}</span>
-                        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">{panel.title}</h3>
-                      </div>
-                    </div>
-                    
-                    <p className="text-sm font-medium text-[#064E3B] md:max-w-xs italic">
-                      {panel.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-10">
-                    <div className="bg-gradient-to-br from-[#E8EFEB] to-[#ECFDF5] p-6 sm:p-8 rounded-3xl border border-[#10B981]/20 shadow-sm">
-                      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#10B981]/20">
-                        <div className="w-7 h-7 rounded-xl bg-[#D97706] text-white flex items-center justify-center text-xs font-bold shadow-sm">1</div>
-                        <h4 className="font-serif text-lg font-bold text-[#0B1E17]">What You Contribute (Input)</h4>
-                      </div>
-                      <div className="space-y-6">
-                        {panel.gives.map((item, i) => (
-                          <div key={i} className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-[#D97706] flex-shrink-0 mt-0.5" />
-                            <div>
-                              <h5 className="text-sm font-bold text-[#0B1E17]">{item.title}</h5>
-                              <p className="text-xs sm:text-sm text-[#0F231C]/80 leading-relaxed mt-1">{item.desc}</p>
-                            </div>
-                          </div>
+                      <h4 className="font-serif text-base sm:text-lg font-bold text-[#0B1E17] mb-3 pb-2.5 border-b border-[#10B981]/15 group-hover:text-[#059669] transition-colors">
+                        {pkg.title}
+                      </h4>
+                      <ul className="space-y-2.5 text-xs text-[#0F231C]/85">
+                        {pkg.items.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] flex-shrink-0 mt-0.5" />
+                            <span className="leading-relaxed">{item}</span>
+                          </li>
                         ))}
-                      </div>
-                    </div>
-
-                    <div className="bg-gradient-to-br from-[#064E3B] to-[#0B1E17] text-white p-6 sm:p-8 rounded-3xl border border-[#10B981]/30 shadow-xl">
-                      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#10B981]/30">
-                        <div className="w-7 h-7 rounded-xl bg-[#FBBF24] text-[#0B1E17] flex items-center justify-center text-xs font-bold shadow-sm">2</div>
-                        <h4 className="font-serif text-lg font-bold text-white">What You Gain (Value & Impact)</h4>
-                      </div>
-                      <div className="space-y-6">
-                        {panel.gets.map((item, i) => (
-                          <div key={i} className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-[#FBBF24] flex-shrink-0 mt-0.5" />
-                            <div>
-                              <h5 className="text-sm font-bold text-white">{item.title}</h5>
-                              <p className="text-xs sm:text-sm text-[#ECFDF5]/85 leading-relaxed mt-1">{item.desc}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+                      </ul>
                     </div>
                   </div>
-
-                  <div className="pt-6 border-t border-[#10B981]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <span className="text-xs font-medium text-[#064E3B] flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                      Standard non-profit cooperation agreement compliant with municipal & regional regulations.
-                    </span>
-
-                    <button
-                      onClick={() => {
-                        if (panel.ctaAction === 'homeowner') {
-                          setTreeRemovalModalOpen(true);
-                        } else {
-                          setContactAudience(panel.ctaAction);
-                          scrollToSection('contact');
-                        }
-                      }}
-                      className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D97706] to-[#B45309] text-white font-serif font-bold text-sm sm:text-base hover:from-[#B45309] hover:to-[#92400E] shadow-lg hover:shadow-xl shadow-[#D97706]/25 transition-all cursor-pointer flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
-                    >
-                      <span>{panel.ctaText}</span>
-                      <ArrowRight className="w-4 h-4 text-[#FDE68A]" />
-                    </button>
-                  </div>
-
-                </div>
-              );
-            })()}
-
-            {/* =====================================================================
-                OFFICIAL SOCIALLY ENGAGED PROJECT CANVAS (UNIVERSITÉ LAVAL V1)
-                ===================================================================== */}
-            <div className="mt-16 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-10 shadow-2xl relative overflow-hidden animate-fadeIn">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-8 border-b border-[#10B981]/20">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#064E3B] text-white flex items-center justify-center shadow-lg flex-shrink-0">
-                    <QrCode className="w-8 h-8 text-[#FDE68A]" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#D97706] bg-[#D97706]/10 px-3 py-1 rounded-full block w-fit mb-1">
-                      Auditable Academic Framework • Université Laval (V1 - 13.7.2026)
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">
-                      Official Socially Engaged Project Canvas
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
-                  <a
-                    href="/Canvas (2).pdf"
-                    download="Socially_Engaged_Project_Canvas_V1.pdf"
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
-                  >
-                    <span>📥 Download Original PDF (205 KB)</span>
-                  </a>
-                  <button
-                    onClick={() => setActiveCanvasModalOpen(true)}
-                    className="px-5 py-2.5 rounded-xl bg-[#064E3B] hover:bg-[#0B1E17] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
-                  >
-                    <span>🔍 Fullscreen High-Res Zoom</span>
-                  </button>
-                </div>
+                ))}
               </div>
 
-              <div 
-                onClick={() => setActiveCanvasModalOpen(true)}
-                className="relative rounded-2xl overflow-hidden border-2 border-[#10B981]/30 bg-[#FAF8F5] cursor-pointer group shadow-inner max-h-[500px] flex items-center justify-center transition-all duration-300 hover:border-[#10B981]/60"
-              >
-                <img
-                  src="/canvas-highres.png"
-                  alt="Socially Engaged Project Canvas V1"
-                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
-                  <span className="px-6 py-3 rounded-full bg-white text-[#0B1E17] font-bold text-sm shadow-2xl flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                    🔍 Click to open crystal-clear fullscreen interactive viewer
-                  </span>
-                </div>
-              </div>
 
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs text-[#0F231C]/85 font-medium">
-                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
-                  <strong className="text-[#064E3B] block mb-0.5">🤝 Multi-Stakeholder Sync</strong>
-                  City arborists, sawmills, municipalities, designers & NGOs aligned.
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
-                  <strong className="text-[#064E3B] block mb-0.5">⚙️ Core Activities</strong>
-                  Authorisation, CRM, supply chain, tree removal & public storytelling.
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
-                  <strong className="text-[#064E3B] block mb-0.5">🎯 Target Audience</strong>
-                  Schools, parks, offices, bus stops & private conscious citizens.
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
-                  <strong className="text-[#064E3B] block mb-0.5">🔁 Continuity & Growth</strong>
-                  Regional pilot expanding to national and European circular hubs.
-                </div>
-              </div>
-            </div>
-
-            {/* =====================================================================
-                OFFICIAL PROJECT NETWORK DIAGRAM (CRITICAL PATH ANALYSIS - 39.9 WEEKS)
-                ===================================================================== */}
-            <div className="mt-12 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-10 text-left shadow-2xl relative overflow-hidden animate-fadeIn">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-6 border-b border-[#10B981]/20">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#0B1E17] text-white flex items-center justify-center shadow-lg flex-shrink-0">
-                    <Sparkles className="w-8 h-8 text-[#FDE68A]" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#059669] bg-[#ECFDF5] px-3 py-1 rounded-full block w-fit mb-1 border border-[#10B981]/30">
-                      Critical Path: 1 → 5 → 8 → 10 → 14 → 15 → 17 • Duration: 39.9 Weeks
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">
-                      Official CPA Project Network Diagram
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
-                  <a
-                    href="/Network Diagram (1).pdf"
-                    download="Project_Network_Diagram_CPA.pdf"
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white text-xs font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-1.5 cursor-pointer transform hover:-translate-y-0.5"
-                  >
-                    <span>📥 Download PDF (481 KB)</span>
-                  </a>
-                  <button
-                    onClick={() => setActiveNetworkModalOpen(true)}
-                    className="px-4 py-2 rounded-xl bg-[#0B1E17] hover:bg-[#064E3B] text-white text-xs font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-1.5 cursor-pointer transform hover:-translate-y-0.5"
-                  >
-                    <span>🔍 Fullscreen Modal</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Inline Zoom Controls Bar */}
-              <div className="mb-4 p-3 rounded-2xl bg-[#E8EFEB] border border-[#10B981]/30 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-[#0B1E17]">
-                <div className="flex items-center gap-2 text-[#064E3B]">
-                  <Sliders className="w-4 h-4 text-[#D97706]" />
-                  <span>👉 Instant Inline Viewport (No Click Needed):</span>
-                  <span className="font-normal text-[#0F231C]/80 hidden sm:inline">Scroll horizontally across the timeline to trace all 17 tasks.</span>
-                </div>
-
-                <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl shadow-xs border border-[#10B981]/20">
-                  <button
-                    type="button"
-                    onClick={() => setNetworkInlineZoom("fit")}
-                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                      networkInlineZoom === "fit" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    Fit Screen
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNetworkInlineZoom("readable")}
-                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
-                      networkInlineZoom === "readable" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    <span>⭐ 100% Readable</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNetworkInlineZoom("detail")}
-                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                      networkInlineZoom === "detail" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    150% Detail
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNetworkInlineZoom("ultra")}
-                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                      networkInlineZoom === "ultra" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    200% Ultra
-                  </button>
-                </div>
-              </div>
-
-              {/* Wide Horizontal Panning Viewport */}
-              <div 
-                className="relative rounded-2xl overflow-x-auto overflow-y-hidden border-2 border-[#10B981]/40 bg-[#FAF8F5] shadow-inner max-h-[580px] py-8 px-6 transition-all duration-300 custom-scrollbar cursor-grab active:cursor-grabbing"
-              >
-                <div className={`transition-all duration-300 mx-auto ${
-                  networkInlineZoom === "fit"
-                    ? "w-full max-w-full"
-                    : networkInlineZoom === "readable"
-                    ? "min-w-[1600px] sm:min-w-[2100px]"
-                    : networkInlineZoom === "detail"
-                    ? "min-w-[2400px] sm:min-w-[3000px]"
-                    : "min-w-[3400px] sm:min-w-[4200px]"
-                }`}>
-                  <img
-                    src="/network-diagram-highres.png"
-                    alt="Project Network Diagram CPA"
-                    className="w-full h-auto rounded-xl shadow-md border border-gray-200 bg-white p-2"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between text-xs text-[#0F231C]/80 bg-[#F4F8F5] p-4 rounded-xl border border-[#10B981]/20">
-                <span className="font-bold text-[#064E3B] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#D97706]" />
-                  <span>🚀 Zero Slack on Critical Path: Every key decision (NGO Reg → Municipal Auth → Sawmill → Manufacturing → Web/Media) directly controls project delivery.</span>
-                </span>
-                <span className="font-mono bg-white px-3 py-1 rounded-md border shadow-xs font-bold text-[#0B1E17]">Total Duration: 39.9 Weeks</span>
-              </div>
             </div>
 
           </div>
 
-        </div>
 
         {/* Organic Flow SVG Wave Divider transitioning into Expected Impact Graphs (#impact) */}
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
@@ -2677,11 +2524,11 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Graph 2: Setup Cost Allocation (Midpoint Total: €6,600) */}
+                {/* Graph 2: Setup Cost Allocation (Total Budget: €9,000) */}
                 <div className="lg:col-span-6 bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-[#10B981]/25 shadow-xl flex flex-col justify-between">
                   <div>
                     <span className="text-[11px] font-mono font-bold uppercase bg-[#FEF3C7] text-[#B45309] px-2.5 py-1 rounded">Lean Hub Economics</span>
-                    <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1E17] mt-3 mb-1">Setup Cost Allocation (Midpoint Total: €6,600)</h4>
+                    <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1E17] mt-3 mb-1">Setup Cost Allocation (Total Budget: €9,000)</h4>
                     <p className="text-xs text-gray-600 italic mb-6">(All logistics, facility, and software are in-kind contributions via municipal partners)</p>
 
                     {/* Visual Progress Bar Breakdown (Representing Pie Chart) */}
@@ -2689,44 +2536,44 @@ export default function App() {
                       {/* Bar 1: Design Bank */}
                       <div>
                         <div className="flex justify-between text-xs font-bold mb-1">
-                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-blue-600 inline-block"/> Design Bank (€2,400)</span>
-                          <span className="font-mono">36.4%</span>
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-blue-600 inline-block"/> Design Bank (€3,300)</span>
+                          <span className="font-mono">36.7%</span>
                         </div>
                         <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-blue-600 rounded-full" style={{ width: "36.4%" }} />
+                          <div className="h-full bg-blue-600 rounded-full" style={{ width: "36.7%" }} />
                         </div>
                       </div>
 
                       {/* Bar 2: Contingency */}
                       <div>
                         <div className="flex justify-between text-xs font-bold mb-1">
-                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"/> Contingency (€1,800)</span>
-                          <span className="font-mono">27.3%</span>
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"/> Contingency (€2,450)</span>
+                          <span className="font-mono">27.2%</span>
                         </div>
                         <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-emerald-500 rounded-full" style={{ width: "27.3%" }} />
+                          <div className="h-full bg-emerald-500 rounded-full" style={{ width: "27.2%" }} />
                         </div>
                       </div>
 
                       {/* Bar 3: Website & Brand */}
                       <div>
                         <div className="flex justify-between text-xs font-bold mb-1">
-                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-slate-700 inline-block"/> Website & Brand (€900)</span>
-                          <span className="font-mono">13.6%</span>
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-slate-700 inline-block"/> Website & Brand (€1,200)</span>
+                          <span className="font-mono">13.3%</span>
                         </div>
                         <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-slate-700 rounded-full" style={{ width: "13.6%" }} />
+                          <div className="h-full bg-slate-700 rounded-full" style={{ width: "13.3%" }} />
                         </div>
                       </div>
 
                       {/* Bar 4: Certifications */}
                       <div>
                         <div className="flex justify-between text-xs font-bold mb-1">
-                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-600 inline-block"/> Certifications (€800)</span>
-                          <span className="font-mono">12.1%</span>
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-600 inline-block"/> Certifications (€1,100)</span>
+                          <span className="font-mono">12.2%</span>
                         </div>
                         <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-purple-600 rounded-full" style={{ width: "12.1%" }} />
+                          <div className="h-full bg-purple-600 rounded-full" style={{ width: "12.2%" }} />
                         </div>
                       </div>
 
@@ -2734,7 +2581,7 @@ export default function App() {
                       <div className="grid grid-cols-2 gap-4 pt-1">
                         <div>
                           <div className="flex justify-between text-[11px] font-bold mb-1">
-                            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"/> Marketing/PR (€400)</span>
+                            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"/> Marketing/PR (€550)</span>
                             <span className="font-mono">6.1%</span>
                           </div>
                           <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
@@ -2743,7 +2590,7 @@ export default function App() {
                         </div>
                         <div>
                           <div className="flex justify-between text-[11px] font-bold mb-1">
-                            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"/> NGO Reg. (€300)</span>
+                            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"/> NGO Reg. (€400)</span>
                             <span className="font-mono">4.5%</span>
                           </div>
                           <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
@@ -2755,7 +2602,7 @@ export default function App() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-gray-200 text-xs text-[#0F231C]/80 flex items-center justify-between">
-                    <span>⚡ <strong>Minimal Capital Barrier:</strong> Replicable city hub setup for just €6.6k midpoint budget.</span>
+                    <span>⚡ <strong>Minimal Capital Barrier:</strong> Replicable city hub setup for just €9.0k total budget.</span>
                   </div>
                 </div>
 
@@ -2887,72 +2734,6 @@ export default function App() {
               </div>
             </div>
           )}
-
-          {/* PART 3: TRIPLE-BOTTOM-LINE CARDS & PILOT GOALS STRIP */}
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h3 className="font-serif text-2xl sm:text-4xl font-bold text-[#0B1E17]">
-              Social, Economic & Environmental Pillars
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {IMPACT_CARDS.map((card, idx) => {
-              const IconComponent = card.icon;
-              return (
-                <div 
-                  key={idx}
-                  className="glass-card bg-white/90 rounded-3xl p-8 border border-[#10B981]/25 shadow-lg hover:shadow-2xl flex flex-col justify-between transition-all duration-400 transform hover:-translate-y-2 relative overflow-hidden group"
-                >
-                  <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-br from-transparent via-[#10B981]/10 to-[#F59E0B]/15 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500" />
-                  
-                  <div>
-                    <div className="flex items-center gap-3.5 mb-6">
-                      <div className="w-13 h-13 p-3 rounded-2xl bg-[#064E3B] text-[#FBBF24] flex items-center justify-center shadow-lg shadow-[#064E3B]/20 group-hover:scale-110 transition-transform">
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">Pillar 0{idx + 1}</span>
-                        <h3 className="font-serif text-xl font-bold text-[#0B1E17] leading-tight">{card.title}</h3>
-                      </div>
-                    </div>
-
-                    <p className="text-sm font-bold text-[#0F231C]/90 mb-6 pb-4 border-b border-[#10B981]/15 leading-relaxed">
-                      {card.subtitle}
-                    </p>
-
-                    <div className="space-y-4 mb-8">
-                      {card.points.map((pt, pIdx) => (
-                        <div key={pIdx} className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-[#10B981]/20 text-[#059669] flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">
-                            ✓
-                          </div>
-                          <div>
-                            <h4 className="text-sm font-bold text-[#0B1E17]">{pt.label}</h4>
-                            <p className="text-xs text-[#0F231C]/75 leading-relaxed mt-0.5">{pt.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-auto pt-5 border-t border-[#10B981]/15 bg-[#ECFDF5]/60 -mx-8 -mb-8 p-6 rounded-b-3xl">
-                    <div className="flex items-baseline justify-between">
-                      <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#064E3B]">
-                        {card.targetMetric}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#D97706] bg-white px-2.5 py-1 rounded-md border border-[#10B981]/25 shadow-2xs">
-                        Target / Metric
-                      </span>
-                    </div>
-                    <p className="text-xs font-semibold text-[#0F231C]/80 mt-1">
-                      {card.targetLabel}
-                    </p>
-                  </div>
-
-                </div>
-              );
-            })}
-          </div>
 
           {/* Animated Pilot Targets Strip */}
           <div className="bg-gradient-to-br from-[#064E3B] to-[#0B1E17] rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden border border-[#10B981]/30">
@@ -3132,6 +2913,61 @@ export default function App() {
                           <div>
                             <span className="text-[#059669] block font-bold">Origin:</span>
                             <span className="line-clamp-1">{item.origin}</span>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#E8EFEB]/70 border border-[#10B981]/25 text-left">
+                          <div className="flex items-start gap-2">
+                            <MapPin className="w-3.5 h-3.5 text-[#D97706] mt-0.5 flex-shrink-0" />
+                            <div>
+                              <span className="text-[9px] uppercase font-bold text-[#059669] block">Felling Street</span>
+                              <span className="text-[11px] font-bold text-[#0B1E17] leading-snug block">{item.fellingStreet || item.origin}</span>
+                              <span className="text-[10px] text-[#0F231C]/75 block">{item.city}</span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-start gap-2">
+                            <Calendar className="w-3.5 h-3.5 text-[#064E3B] mt-0.5 flex-shrink-0" />
+                            <div>
+                              <span className="text-[9px] uppercase font-bold text-[#059669] block">Tree Age & Felling</span>
+                              <span className="text-[11px] font-bold text-[#0B1E17] block">{item.treeAge}</span>
+                              <span className="text-[10px] text-[#0F231C]/75 block">{item.fellingDate}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Official Digital Tree Passport Embedded Details */}
+                        <div className="p-4 rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0B1E17] text-white border border-[#10B981]/40 shadow-inner space-y-3 text-left">
+                          <div className="flex items-center justify-between border-b border-[#10B981]/30 pb-2.5">
+                            <div className="flex items-center gap-2">
+                              <QrCode className="w-4 h-4 text-[#FBBF24]" />
+                              <span className="font-serif font-bold text-sm text-white">Official Digital Tree Passport</span>
+                            </div>
+                            <span className="text-[9px] uppercase font-mono bg-[#F59E0B] text-[#0B1E17] px-2 py-0.5 rounded font-bold">
+                              Verified NFC Tag
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-[10px]">
+                            <div className="p-2.5 rounded-xl bg-white/10 border border-white/15">
+                              <span className="text-[#FDE68A] block font-bold uppercase text-[9px]">Reason for Felling</span>
+                              <span className="font-semibold text-white mt-0.5 block leading-tight">{item.fellingReason}</span>
+                            </div>
+
+                            <div className="p-2.5 rounded-xl bg-white/10 border border-white/15">
+                              <span className="text-[#FDE68A] block font-bold uppercase text-[9px]">GPS Coordinates</span>
+                              <span className="font-mono font-semibold text-[#ECFDF5] mt-0.5 block leading-tight">{item.gps}</span>
+                            </div>
+
+                            <div className="p-2.5 rounded-xl bg-white/10 border border-white/15">
+                              <span className="text-[#FDE68A] block font-bold uppercase text-[9px]">Certified Sawmill</span>
+                              <span className="font-semibold text-white mt-0.5 block leading-tight">{item.sawmill?.split('&')[0]}</span>
+                            </div>
+
+                            <div className="p-2.5 rounded-xl bg-white/10 border border-white/15">
+                              <span className="text-[#FDE68A] block font-bold uppercase text-[9px]">Regional Craft Studio</span>
+                              <span className="font-semibold text-white mt-0.5 block leading-tight">{item.maker?.split('(')[0]}</span>
+                            </div>
                           </div>
                         </div>
 
@@ -3619,459 +3455,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* =====================================================================
-          PROVENANCE SHOWCASE ("Tree Passports" Gallery with Card Flip/Expand)
-          ===================================================================== */}
-      <section id="provenance" className="relative py-20 md:py-32 bg-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <span className="text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25">
-                Digital Tree Passports
-              </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-3">
-                Provenance Showcase
-              </h2>
-              <p className="text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
-                Every Second Life product carries a permanent brass medallion and digital tree passport from our Design Banks. Click <span className="font-semibold text-[#064E3B]">"View Tree Passport"</span> on any piece to inspect its species, felling street, sawmill, and carbon retention.
-              </p>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {["All", "Public Seating", "Educational", "Community & Dining", "Architectural"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border ${
-                    categoryFilter === cat
-                      ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-[#10B981] shadow-lg shadow-[#064E3B]/25 -translate-y-0.5'
-                      : 'glass-card bg-white/80 text-[#0B1E17] hover:bg-white border-[#10B981]/25 hover:border-[#10B981]/50'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {/* Product Gallery Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {filteredProducts.map((product) => {
-              const isExpanded = expandedPassportId === product.id;
-              return (
-                <div
-                  key={product.id}
-                  className="glass-card bg-white/90 rounded-3xl border-2 border-[#10B981]/25 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-400 flex flex-col justify-between relative transform hover:-translate-y-1.5 group"
-                >
-                  <div className={`${product.imageColor} p-6 sm:p-8 text-white relative overflow-hidden`}>
-                    {product.imageUrl && (
-                      <div className="absolute inset-0 z-0">
-                        <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30" />
-                      </div>
-                    )}
-                    <div className="absolute top-0 right-0 p-4 opacity-15 transform group-hover:rotate-12 transition-transform duration-500 z-1">
-                      <TreeEmblem className="w-36 h-36" />
-                    </div>
-
-                    <div className="flex items-center justify-between mb-4 relative z-10">
-                      <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/25">
-                        {product.category}
-                      </span>
-                      <span className="text-xs font-mono font-bold px-3.5 py-1 rounded-lg bg-white text-[#0B1E17] shadow-sm">
-                        {product.passportId}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white relative z-10 mb-1">
-                      {product.name}
-                    </h3>
-                    <p className="text-sm font-medium text-white/90 italic relative z-10">
-                      Crafted from: {product.species}
-                    </p>
-                  </div>
-
-                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between bg-white/80">
-                    <div>
-                      <div className="grid grid-cols-2 gap-4 mb-6 p-4 rounded-2xl bg-[#E8EFEB]/60 border border-[#10B981]/20">
-                        <div className="flex items-start gap-2.5">
-                          <MapPin className="w-4 h-4 text-[#D97706] mt-0.5 flex-shrink-0" />
-                          <div>
-                            <span className="text-[10px] uppercase font-bold text-[#059669] block">Felling Street</span>
-                            <span className="text-xs font-bold text-[#0B1E17] line-clamp-1">{product.origin}</span>
-                            <span className="text-[11px] text-[#0F231C]/75 block">{product.city}</span>
-                          </div>
-                        </div>
-
-                        <div className="flex items-start gap-2.5">
-                          <Calendar className="w-4 h-4 text-[#064E3B] mt-0.5 flex-shrink-0" />
-                          <div>
-                            <span className="text-[10px] uppercase font-bold text-[#059669] block">Tree Age & Felling</span>
-                            <span className="text-xs font-bold text-[#0B1E17] block">{product.treeAge}</span>
-                            <span className="text-[11px] text-[#0F231C]/75 block">{product.fellingDate}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p className="text-sm text-[#0F231C]/85 leading-relaxed mb-6">
-                        {product.description}
-                      </p>
-
-                      {isExpanded && (
-                        <div className="mb-6 p-6 rounded-2xl bg-gradient-to-br from-[#064E3B] to-[#0B1E17] text-white border border-[#10B981]/40 shadow-inner animate-fadeIn space-y-4">
-                          <div className="flex items-center justify-between border-b border-[#10B981]/30 pb-3">
-                            <div className="flex items-center gap-2">
-                              <QrCode className="w-5 h-5 text-[#FBBF24]" />
-                              <span className="font-serif font-bold text-base text-white">Official Digital Tree Passport</span>
-                            </div>
-                            <span className="text-[10px] uppercase font-mono bg-[#F59E0B] text-[#0B1E17] px-2.5 py-0.5 rounded-md font-bold">
-                              Verified NFC Tag
-                            </span>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                              <span className="text-[#FDE68A] block font-bold uppercase text-[10px]">Reason for Felling</span>
-                              <span className="font-semibold text-white mt-0.5 block">{product.fellingReason}</span>
-                            </div>
-
-                            <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                              <span className="text-[#FDE68A] block font-bold uppercase text-[10px]">GPS Felling Coordinates</span>
-                              <span className="font-mono font-semibold text-[#ECFDF5] mt-0.5 block">{product.gps}</span>
-                            </div>
-
-                            <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                              <span className="text-[#FDE68A] block font-bold uppercase text-[10px]">Certified Local Sawmill</span>
-                              <span className="font-semibold text-white mt-0.5 block">{product.sawmill}</span>
-                            </div>
-
-                            <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
-                              <span className="text-[#FDE68A] block font-bold uppercase text-[10px]">Regional Craft Studio</span>
-                              <span className="font-semibold text-white mt-0.5 block">{product.maker}</span>
-                            </div>
-                          </div>
-
-                          <div className="pt-2 flex items-center justify-between text-xs bg-black/30 p-3.5 rounded-xl border border-white/15">
-                            <span className="font-medium text-[#D1FAE5]">Carbon Sequestered & Retained:</span>
-                            <span className="font-mono font-extrabold text-[#FBBF24] text-sm">{product.carbonLocked}</span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-4 border-t border-[#10B981]/20 flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-xs text-[#059669] font-bold">
-                        Dims: {product.dimensions}
-                      </span>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setStudioLog(product.id);
-                            setActiveStudioTab('customizer');
-                            scrollToSection('studio');
-                          }}
-                          className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#064E3B] text-[#ECFDF5] hover:bg-[#0B1E17] transition-all cursor-pointer flex items-center gap-1.5 shadow-md transform hover:-translate-y-0.5"
-                        >
-                          <Sparkles className="w-3.5 h-3.5 text-[#FDE68A]" />
-                          <span>Customize with Log</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setExpandedPassportId(isExpanded ? null : product.id)}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                            isExpanded
-                              ? 'bg-[#0B1E17] text-white shadow-md'
-                              : 'bg-gradient-to-r from-[#D97706] to-[#B45309] text-white hover:from-[#B45309] hover:to-[#92400E] shadow-md'
-                          }`}
-                        >
-                          <QrCode className="w-3.5 h-3.5 text-[#FDE68A]" />
-                          <span>{isExpanded ? "Close" : "Passport"}</span>
-                        </button>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-12 p-8 sm:p-10 rounded-3xl glass-card bg-gradient-to-r from-[#E8EFEB] to-[#ECFDF5] border border-[#10B981]/30 text-center max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-            <div className="text-left">
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1E17]">Looking for custom municipal or corporate fit-outs?</h3>
-              <p className="text-sm text-[#0F231C]/80 mt-1.5">We can match your upcoming architectural projects with felled trees scheduled from your specific district via our Design Banks.</p>
-            </div>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#064E3B] to-[#059669] text-white text-xs sm:text-sm font-bold hover:from-[#059669] hover:to-[#10B981] transition-all flex-shrink-0 cursor-pointer shadow-lg shadow-[#064E3B]/25 transform hover:-translate-y-0.5"
-            >
-              Request Design Bank Catalog
-            </button>
-          </div>
-
-        </div>
-
-        {/* Organic Flow SVG Wave Divider transitioning into Roadmap (#roadmap) */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#FAF8F5]">
-            <path d="M0,0 C300,80 600,-40 900,60 C1050,110 1150,20 1200,30 L1200,120 L0,120 Z" fill="currentColor"></path>
-          </svg>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          NEW: WORK BREAKDOWN STRUCTURE (WBS) & PROJECT SETUP BUDGET
-          ===================================================================== */}
-      <section id="roadmap" className="relative py-20 md:py-32 bg-gradient-to-b from-[#FAF8F5] via-[#F4F8F5] to-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25">
-              Implementation Blueprint
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-4">
-              Work Breakdown Structure & Setup Budget
-            </h2>
-            <p className="text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
-              To guarantee seamless execution across European municipalities, our team (<strong className="text-[#064E3B] font-bold">Ade, Gagan, Tofael, Filip</strong>) has structured the initiative into 7 core WBS work packages and a lean volunteer setup budget.
-            </p>
-
-            {/* WBS Filter Tabs */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-              <button
-                onClick={() => setActiveWbsTab("all")}
-                className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border ${
-                  activeWbsTab === "all"
-                    ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-[#10B981] shadow-lg shadow-[#064E3B]/25 -translate-y-0.5'
-                    : 'glass-card bg-white/80 text-[#0B1E17] hover:bg-white border-[#10B981]/25 hover:border-[#10B981]/50'
-                }`}
-              >
-                All 7 WBS Packages
-              </button>
-              {WBS_PACKAGES.map((pkg) => (
-                <button
-                  key={pkg.id}
-                  onClick={() => setActiveWbsTab(pkg.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer border ${
-                    activeWbsTab === pkg.id
-                      ? 'bg-gradient-to-r from-[#D97706] to-[#B45309] text-white border-[#FDE68A] shadow-md -translate-y-0.5'
-                      : 'glass-card bg-white/80 text-[#0B1E17] hover:bg-white border-[#10B981]/25 hover:border-[#10B981]/50'
-                  }`}
-                >
-                  {pkg.title.split('. ')[1]}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* WBS Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-            {filteredWbs.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="glass-card bg-white/85 rounded-3xl p-6 sm:p-7 border border-[#10B981]/25 shadow-lg hover:shadow-2xl flex flex-col justify-between transition-all duration-400 transform hover:-translate-y-1.5 group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className={`text-xs font-bold px-3 py-1 rounded-full ${pkg.color} shadow-2xs`}>
-                      {pkg.activitiesCount}
-                    </span>
-                    <span className="text-xs font-mono font-bold text-[#059669]">
-                      Package 0{pkg.id}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-lg font-bold text-[#0B1E17] mb-4 pb-3 border-b border-[#10B981]/15 group-hover:text-[#059669] transition-colors">
-                    {pkg.title}
-                  </h3>
-                  <ul className="space-y-3 text-xs sm:text-sm text-[#0F231C]/85">
-                    {pkg.items.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#059669] flex-shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Setup Budget Table & Financial Sustainability Panel */}
-          <div className="glass-panel bg-white/90 backdrop-blur-2xl rounded-3xl border-2 border-[#10B981]/25 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
-            
-            {/* Left Box: Setup Budget Breakdown Table */}
-            <div className="lg:col-span-7 p-6 sm:p-10 bg-gradient-to-br from-[#E8EFEB] to-[#ECFDF5] border-b lg:border-b-0 lg:border-r border-[#10B981]/20">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <span className="text-xs uppercase font-bold tracking-wider text-[#D97706]">Financial Setup Structure</span>
-                  <h3 className="font-serif text-2xl font-bold text-[#0B1E17]">Setup Budget Breakdown (~€4,500–€8,500)</h3>
-                </div>
-                <div className="w-12 h-12 rounded-2xl bg-[#D97706]/15 flex items-center justify-center text-[#D97706] shadow-sm">
-                  <DollarSign className="w-6 h-6" />
-                </div>
-              </div>
-
-              <div className="overflow-x-auto rounded-2xl bg-white/90 border border-[#10B981]/20 shadow-sm">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr className="border-b-2 border-[#10B981]/25 text-[#064E3B] bg-[#ECFDF5]">
-                      <th className="py-3.5 px-3 font-bold uppercase">Activity Category</th>
-                      <th className="py-3.5 px-3 font-bold uppercase text-right">Cost Range (EUR)</th>
-                      <th className="py-3.5 px-3 font-bold uppercase">Key Deliverable</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#10B981]/15 text-[#0B1E17]">
-                    {SETUP_BUDGET_ITEMS.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-[#E8EFEB]/60 transition-colors">
-                        <td className="py-3.5 px-3 font-bold">{row.category}</td>
-                        <td className="py-3.5 px-3 font-mono font-bold text-[#064E3B] text-right">
-                          €{row.min} – €{row.max}
-                        </td>
-                        <td className="py-3.5 px-3 text-[#0F231C]/75 text-xs">{row.notes}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot>
-                    <tr className="border-t-2 border-[#10B981]/30 bg-[#ECFDF5] font-bold text-sm sm:text-base text-[#0B1E17]">
-                      <td className="py-4 px-3">Total Estimated Setup Cost:</td>
-                      <td className="py-4 px-3 font-mono text-[#064E3B] text-right">€4,500 – €8,500</td>
-                      <td className="py-4 px-3 text-xs text-[#D97706] font-normal italic">Lean setup via founder volunteering</td>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-            </div>
-
-            {/* Right Box: Cash Inflows, Outflows & Founder Volunteering Model */}
-            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-white/80">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#064E3B]">
-                  Long-Term Financial Model
-                </span>
-                <h3 className="font-serif text-2xl font-bold text-[#0B1E17] mt-1 mb-4">
-                  Inflows, Outflows & Self-Sustainability
-                </h3>
-
-                <div className="space-y-4 text-xs sm:text-sm">
-                  <div className="p-4 rounded-2xl bg-[#064E3B]/5 border border-[#064E3B]/20 shadow-xs">
-                    <span className="font-bold text-[#064E3B] uppercase block text-[11px] mb-1">Cash Inflows (Revenue)</span>
-                    <p className="text-[#0B1E17] leading-relaxed">
-                      Generated through timber and finished furniture sales (via Commercial & Public Design Banks), supplemented by municipal sustainability funding, corporate sponsorships, and EU circular grants.
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-[#F59E0B]/5 border border-[#F59E0B]/20 shadow-xs">
-                    <span className="font-bold text-[#D97706] uppercase block text-[11px] mb-1">Cash Outflows (Operating Costs)</span>
-                    <p className="text-[#0B1E17] leading-relaxed">
-                      Includes timber transportation and logistics, precision milling fees paid to partner sawmills, artisan joinery costs, and standard NGO operational expenses.
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-white border border-[#10B981]/20 shadow-xs">
-                    <span className="font-bold text-[#0B1E17] uppercase block text-[11px] mb-1">Founder Volunteering & Compensation</span>
-                    <p className="text-[#0F231C]/80 leading-relaxed text-xs">
-                      The early set-up phase requires focused effort with minimal resources. The co-founders (<strong className="text-[#064E3B]">Ade, Gagan, Tofael, Filip</strong>) volunteer their time during setup, with the vision that once operations are established and self-sustaining, revenue from furniture sales will financially sustain the NGO and compensate founders.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#10B981]/20 flex items-center justify-between text-xs text-[#059669] font-bold">
-                <span>✓ CPM / PERT Scheduled</span>
-                <span>✓ Low-Cost Replicability across Europe</span>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Organic Flow SVG Wave Divider transitioning into Stakeholders (#stakeholders) */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#F4F8F5]">
-            <path d="M0,0 C200,90 400,-40 600,60 C800,160 1000,10 1200,30 L1200,120 L0,120 Z" fill="currentColor"></path>
-          </svg>
-        </div>
-      </section>
 
       {/* =====================================================================
           ABOUT THE CONSORTIUM, FOUNDING TEAM (Ade, Gagan, Tofael, Filip) & COMMS PLAN
           ===================================================================== */}
       <section id="about" className="relative py-20 md:py-32 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
-            <div className="lg:col-span-7">
-              <span className="text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25">
-                About the Consortium
-              </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-6 leading-tight">
-                Consortium Execution & Multi-Channel Communication Plan
-              </h2>
-              <div className="space-y-4 text-base sm:text-lg text-[#0F231C]/85 leading-relaxed">
-                <p>
-                  To successfully deliver our circular model across municipal boundaries, we combine strong community outreach with structured stakeholder workflows and educational digital storytelling.
-                </p>
-                <p>
-                  Our execution framework ensures every felled tree is tracked, evaluated for carbon impact, and matched with local makers through transparent communication channels:
-                </p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-sm">
-                  <div className="p-4 rounded-2xl glass-card bg-white/80 border border-[#10B981]/20 shadow-xs hover:shadow-md transition-shadow">
-                    <strong className="text-[#064E3B] block font-serif text-base mb-1">Municipal Sync</strong>
-                    <span className="text-xs text-[#0F231C]/75">Regular arborist briefings and direct digital intake forms for rapid hazard felling coordination.</span>
-                  </div>
-                  <div className="p-4 rounded-2xl glass-card bg-white/80 border border-[#10B981]/20 shadow-xs hover:shadow-md transition-shadow">
-                    <strong className="text-[#064E3B] block font-serif text-base mb-1">Citizen Education</strong>
-                    <span className="text-xs text-[#0F231C]/75">Transparent QR-coded tree passports placed on finished public benches and library installations.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-gradient-to-br from-[#E8EFEB] to-[#ECFDF5] p-8 sm:p-10 rounded-3xl border-2 border-[#10B981]/25 shadow-xl">
-              <h3 className="font-serif text-xl font-bold text-[#0B1E17] mb-6 pb-4 border-b border-[#10B981]/20 flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#D97706] text-white flex items-center justify-center shadow-sm">
-                  <Volume2 className="w-5 h-5" />
-                </div>
-                <span>Multi-Channel Communication Plan</span>
-              </h3>
-              <div className="space-y-5">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#064E3B] text-[#FBBF24] flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-sm">
-                    <Radio className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#0B1E17]">Digital Channels & Storytelling</h4>
-                    <p className="text-xs text-[#0F231C]/75 mt-0.5 leading-relaxed">Instagram, Facebook, and LinkedIn share live tree felling rescues, educational circular content, and QR tree passport updates to engage conscious citizens.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#D97706] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-sm">
-                    <Users className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#0B1E17]">Stakeholder Alignment Meetings</h4>
-                    <p className="text-xs text-[#0F231C]/75 mt-0.5 leading-relaxed">Regular collaborative discussions and CRM workflows keep municipalities, arborists, and sawmills perfectly synchronized across all WBS phases.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#10B981] text-white flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-sm">
-                    <Newspaper className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-[#0B1E17]">Regional Press & Podcasts</h4>
-                    <p className="text-xs text-[#0F231C]/75 mt-0.5 leading-relaxed">Partnerships with local newspapers, civic podcasts, and regional media outlets highlight municipal SDG leadership and attract external grant funding.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* Founding Core Team Section */}
           <div className="text-center mb-10">
             <span className="text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25">
@@ -4689,62 +4080,7 @@ export default function App() {
         </div>
       )}
 
-      {/* =====================================================================
-          HIGH-RESOLUTION PDF IMAGE LIGHTBOX: SOCIALLY ENGAGED PROJECT CANVAS
-          ===================================================================== */}
-      {activeCanvasModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-6xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-            
-            <div className="p-4 sm:p-6 bg-[#064E3B] text-white flex items-center justify-between gap-4 border-b border-[#10B981]/30">
-              <div>
-                <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#FBBF24] block">
-                  Université Laval V1 Framework (13.7.2026)
-                </span>
-                <h3 className="font-serif text-lg sm:text-2xl font-bold text-white mt-0.5">
-                  Socially Engaged Project Canvas: Second Life for Timber
-                </h3>
-              </div>
-              
-              <div className="flex items-center gap-2">
-                <a
-                  href="/Canvas (2).pdf"
-                  download="Socially_Engaged_Project_Canvas_V1.pdf"
-                  className="px-4 py-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md whitespace-nowrap"
-                >
-                  <span>📥 Download PDF (205 KB)</span>
-                </a>
-                <button
-                  onClick={() => setActiveCanvasModalOpen(false)}
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
-                  aria-label="Close modal"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-            </div>
 
-            <div className="p-4 sm:p-8 overflow-auto flex-1 bg-[#FAF8F5] flex items-center justify-center">
-              <img
-                src="/canvas-highres.png"
-                alt="Socially Engaged Project Canvas"
-                className="w-full h-auto max-w-none sm:max-w-full rounded-2xl shadow-xl border border-gray-200"
-              />
-            </div>
-
-            <div className="p-4 bg-white border-t border-gray-200 text-center text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-2 px-6">
-              <span>🔍 <strong>High-Resolution Vector Render:</strong> Zoom or scroll to inspect exact partner contributions, activities, and continuous impact metrics.</span>
-              <button
-                onClick={() => setActiveCanvasModalOpen(false)}
-                className="px-6 py-2 rounded-full bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors cursor-pointer"
-              >
-                Close View
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
 
       {/* =====================================================================
           HIGH-RESOLUTION PDF IMAGE LIGHTBOX: PROJECT NETWORK DIAGRAM (CPA)
@@ -4794,6 +4130,56 @@ export default function App() {
               <button
                 onClick={() => setActiveNetworkModalOpen(false)}
                 className="px-6 py-2 rounded-full bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors cursor-pointer"
+              >
+                Close View
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          HIGH-RESOLUTION STAKEHOLDER COOPERATION MATRIX LIGHTBOX MODAL
+          ===================================================================== */}
+      {activeStakeholderMatrixModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
+          <div className="relative w-full max-w-6xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            
+            <div className="p-4 sm:p-6 bg-[#064E3B] text-white flex items-center justify-between gap-4 border-b border-[#10B981]/30">
+              <div>
+                <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#FBBF24] block">
+                  Mendelow's Power / Interest Mapping • 13 Core Ecosystem Actors
+                </span>
+                <h3 className="font-serif text-lg sm:text-2xl font-bold text-white mt-0.5">
+                  Official Stakeholder Cooperation Matrix
+                </h3>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setActiveStakeholderMatrixModalOpen(false)}
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-4 sm:p-8 overflow-auto flex-1 bg-[#FAF8F5] flex items-center justify-center">
+              <img
+                src="/stakeholder-matrix-highres.png"
+                alt="Stakeholder Cooperation Matrix - Power vs Interest"
+                className="w-full h-auto max-w-none sm:max-w-full rounded-2xl shadow-xl border border-gray-200"
+              />
+            </div>
+
+            <div className="p-4 bg-white border-t border-gray-200 text-center text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-2 px-6">
+              <span className="text-left">⚡ <strong>Mendelow's Quadrants:</strong> <span className="text-blue-600 font-bold">Manage Closely</span> (Municipalities, Arborists, Customers) • <span className="text-purple-600 font-bold">Keep Satisfied</span> (Forest Dept, EU Regulators) • <span className="text-emerald-600 font-bold">Keep Informed</span> (Sawmills, Public, Residents) • <span className="text-pink-600 font-bold">Monitor</span> (Waste Mgmt).</span>
+              <button
+                onClick={() => setActiveStakeholderMatrixModalOpen(false)}
+                className="px-6 py-2 rounded-full bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors cursor-pointer flex-shrink-0"
               >
                 Close View
               </button>
