@@ -1115,6 +1115,9 @@ export default function App() {
   // Stakeholder Section State
   const [activeStakeholder, setActiveStakeholder] = useState("municipalities");
 
+  // Impact Section State (Economic vs Sustainability Graphs)
+  const [activeImpactTab, setActiveImpactTab] = useState("all"); // 'all' | 'economic' | 'sustainability'
+
   // Roadmap & WBS State
   const [activeWbsTab, setActiveWbsTab] = useState("all");
   
@@ -1245,29 +1248,32 @@ export default function App() {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden xl:flex items-center gap-1 sm:gap-2 text-sm font-medium text-[#0F231C]">
-            <button onClick={() => scrollToSection('studio')} className="px-3.5 py-1.5 rounded-full bg-[#10B981]/15 text-[#064E3B] font-bold hover:bg-[#10B981]/25 transition-all cursor-pointer border border-[#10B981]/30">
-              Custom Studio ✨
+            <button onClick={() => scrollToSection('explanation')} className="px-3 py-1.5 rounded-full bg-[#10B981]/15 text-[#064E3B] font-bold hover:bg-[#10B981]/25 transition-all cursor-pointer border border-[#10B981]/30">
+              Overview & SDGs
             </button>
-            <button onClick={() => scrollToSection('journey')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+            <button onClick={() => scrollToSection('journey')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
               The Journey
             </button>
-            <button onClick={() => scrollToSection('impact')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
-              Why It Matters
-            </button>
-            <button onClick={() => scrollToSection('provenance')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
-              Tree Passports
-            </button>
-            <button onClick={() => scrollToSection('roadmap')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
-              WBS & Budget
-            </button>
-            <button onClick={() => scrollToSection('stakeholders')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+            <button onClick={() => scrollToSection('stakeholders')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer font-bold text-[#064E3B]">
               Stakeholders
             </button>
-            <button onClick={() => scrollToSection('alignment')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
-              EU & SDGs
+            <button onClick={() => scrollToSection('impact')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer font-bold text-[#064E3B]">
+              Impact Graphs
             </button>
-            <button onClick={() => scrollToSection('about')} className="px-3.5 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
-              Team & Plan
+            <button onClick={() => scrollToSection('studio')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+              Custom Studio ✨
+            </button>
+            <button onClick={() => scrollToSection('provenance')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+              Tree Passports
+            </button>
+            <button onClick={() => scrollToSection('roadmap')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+              WBS & Budget
+            </button>
+            <button onClick={() => scrollToSection('about')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+              Team & Comms
+            </button>
+            <button onClick={() => scrollToSection('contact')} className="px-3 py-1.5 rounded-full hover:bg-[#10B981]/10 hover:text-[#059669] transition-all cursor-pointer">
+              Contact
             </button>
           </nav>
 
@@ -1296,13 +1302,13 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="xl:hidden bg-white/95 backdrop-blur-2xl border-b border-[#10B981]/20 px-6 py-6 shadow-2xl animate-fadeIn">
             <div className="flex flex-col gap-3 text-base font-medium text-[#0B1E17]">
-              <button onClick={() => scrollToSection('studio')} className="text-left py-2 px-3 rounded-xl bg-[#ECFDF5] text-[#064E3B] font-bold border border-[#10B981]/30 transition-colors">✨ Bespoke Customizer Studio</button>
+              <button onClick={() => scrollToSection('explanation')} className="text-left py-2 px-3 rounded-xl bg-[#ECFDF5] text-[#064E3B] font-bold border border-[#10B981]/30 transition-colors">Project Overview & SDGs (First Page)</button>
               <button onClick={() => scrollToSection('journey')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">The Journey of a Tree</button>
-              <button onClick={() => scrollToSection('impact')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">Why It Matters (Triple-Bottom-Line)</button>
+              <button onClick={() => scrollToSection('stakeholders')} className="text-left py-2 px-3 rounded-xl bg-[#10B981]/15 text-[#064E3B] font-bold transition-colors">Beneficiaries & Stakeholders</button>
+              <button onClick={() => scrollToSection('impact')} className="text-left py-2 px-3 rounded-xl bg-[#10B981]/15 text-[#064E3B] font-bold transition-colors">Expected Impact Graphs (Economic & Health)</button>
+              <button onClick={() => scrollToSection('studio')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">✨ Bespoke Customizer Studio</button>
               <button onClick={() => scrollToSection('provenance')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">Provenance Showcase (Tree Passports)</button>
               <button onClick={() => scrollToSection('roadmap')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">WBS Roadmap & Financial Budget (€4.5k–8.5k)</button>
-              <button onClick={() => scrollToSection('stakeholders')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">For Municipalities, Owners & Makers</button>
-              <button onClick={() => scrollToSection('alignment')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">EU Green Deal & SDG Alignment</button>
               <button onClick={() => scrollToSection('about')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">Founding Team (Ade, Gagan, Tofael, Filip) & Comms Plan</button>
               <button onClick={() => scrollToSection('contact')} className="text-left py-2 px-3 rounded-xl hover:bg-[#10B981]/10 hover:text-[#059669] transition-colors">Contact & Inquiries</button>
               <div className="pt-4 border-t border-[#10B981]/15 flex flex-col gap-3 mt-2">
@@ -1418,10 +1424,327 @@ export default function App() {
           </div>
         </div>
 
+        {/* Organic Flow SVG Wave Divider transitioning into Explanation (#explanation) */}
+        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#FAF8F5]">
+            <path d="M0,0 C150,90 350,-40 500,50 C650,140 900,10 1200,40 L1200,120 L0,120 Z" fill="currentColor"></path>
+          </svg>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          PROJECT EXPLANATION & SDG FRAMEWORK (#explanation - FIRST PAGE)
+          ===================================================================== */}
+      <section id="explanation" className="relative py-20 md:py-32 bg-[#FAF8F5] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span data-flow="up" className="flow-reveal-up text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25 block w-max mx-auto mb-3 shadow-2xs">
+              Project Overview & Framework
+            </span>
+            <h2 data-flow="up" className="flow-reveal-up flow-delay-100 font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-4">
+              What Our Project Is: Aim, Objectives & SDGs
+            </h2>
+            <p data-flow="up" className="flow-reveal-up flow-delay-200 text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
+              We turn urban tree removals into a replicable circular model that creates green local value chains, locks urban carbon, and directly supports European sustainability targets.
+            </p>
+          </div>
+
+          {/* PART 1: Aim & Objectives Grid (From Image 2) */}
+          <div data-flow="up" className="flow-reveal-up flow-delay-300 mb-20">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#064E3B] mb-8 text-center flex items-center justify-center gap-2.5">
+              <Sparkles className="w-6 h-6 text-[#D97706]" />
+              <span>Aim & Objectives</span>
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              
+              {/* Box 1: Mission */}
+              <div className="p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-xl text-[#064E3B]">Mission</h4>
+                    <span className="text-[10px] font-mono uppercase bg-[#064E3B] text-white px-2.5 py-1 rounded-md font-bold">Core Purpose</span>
+                  </div>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Give trees a second life</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Reduce environmental waste</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Recycle an urban resource</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Box 2: Vision */}
+              <div className="p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-xl text-[#064E3B]">Vision</h4>
+                    <span className="text-[10px] font-mono uppercase bg-[#064E3B] text-white px-2.5 py-1 rounded-md font-bold">Long-Term Horizon</span>
+                  </div>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Greener circular cities</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Sustainable urban resource</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Long-term public benefits</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Box 3: Values */}
+              <div className="p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-xl text-[#064E3B]">Values</h4>
+                    <span className="text-[10px] font-mono uppercase bg-[#064E3B] text-white px-2.5 py-1 rounded-md font-bold">Guiding Tenets</span>
+                  </div>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Environmental sustainability</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Collaborative partnerships</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Innovation and community</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Box 4: Objectives */}
+              <div className="p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-xl text-[#064E3B]">Objectives</h4>
+                    <span className="text-[10px] font-mono uppercase bg-[#064E3B] text-white px-2.5 py-1 rounded-md font-bold">Key Milestones</span>
+                  </div>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Transform timber furniture</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Support local businesses</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-[#059669] flex-shrink-0 mt-0.5" />
+                      <span>Replicable circular model</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          {/* PART 2: Project Framework & SDGs Followed Chain (From Image 1) */}
+          <div data-flow="up" className="flow-reveal-up mb-20">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#064E3B] mb-8 text-center flex items-center justify-center gap-2.5">
+              <CheckCircle2 className="w-6 h-6 text-[#10B981]" />
+              <span>The Strategic Problem-to-Impact Chain</span>
+            </h3>
+
+            {/* 4 Connected Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+              
+              {/* Card 1: The Problem */}
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-lg text-[#064E3B]">The Problem</h4>
+                    <span className="w-7 h-7 rounded-full bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center">01</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold">•</span>
+                      <span>Urban wood wasted</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold">•</span>
+                      <span>Low-value wood use</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold">•</span>
+                      <span>Linear cut-discard model</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold">•</span>
+                      <span>Lost community model</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Card 2: EU Green */}
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-lg text-[#064E3B]">EU Green</h4>
+                    <span className="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">02</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Urban wood to products</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Supports EU GREEN goals</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Builds local low-carbon value chains</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Connects cities, SMEs and citizens</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Card 3: SDGs */}
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-lg text-[#064E3B]">SDGs</h4>
+                    <span className="w-7 h-7 rounded-full bg-emerald-200 text-[#064E3B] font-bold text-xs flex items-center justify-center">03</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#D97706] font-bold">•</span>
+                      <span><strong>SDG 11:</strong> Sustainable cities</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#D97706] font-bold">•</span>
+                      <span><strong>SDG 12:</strong> Circular production</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#D97706] font-bold">•</span>
+                      <span><strong>SDG 13:</strong> Climate action</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#D97706] font-bold">•</span>
+                      <span><strong>SDG 15:</strong> Life on land</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Card 4: Supporting causes */}
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#D1FAE5]/60 border-2 border-[#10B981]/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#10B981]/25">
+                    <h4 className="font-serif font-bold text-lg text-[#064E3B]">Supporting causes</h4>
+                    <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">04</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#0B1E17] font-medium">
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Promotes circular economy</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Reduces landfill waste</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-[#059669] font-bold">•</span>
+                      <span>Creates local jobs</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          {/* PART 3: Detailed UN SDG Targets Box (Deep Dive on first page) */}
+          <div data-flow="up" className="flow-reveal-up bg-gradient-to-br from-[#064E3B] via-[#0B1E17] to-[#042F2E] text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-[#10B981]/40">
+            <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
+              <span className="text-xs uppercase font-bold tracking-widest text-[#FBBF24] bg-white/10 px-4 py-1.5 rounded-full border border-white/20">
+                Detailed Policy Breakdown
+              </span>
+              <h3 className="font-serif text-2xl sm:text-4xl font-bold text-white mt-3 mb-2">
+                Auditable SDG & European Green Deal Metrics
+              </h3>
+              <p className="text-xs sm:text-sm text-[#ECFDF5]/80">
+                Shifting urban biomass from thermal energy recovery (incineration) to permanent biogenic carbon storage in civic furniture.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
+              {SDG_ALIGNMENT.map((sdg) => (
+                <div
+                  key={sdg.number}
+                  className="bg-white/10 backdrop-blur-xl rounded-2xl p-5 border border-white/15 flex flex-col justify-between hover:border-[#FBBF24]/60 transition-all duration-300 transform hover:-translate-y-1"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span 
+                        className="w-11 h-11 rounded-xl flex items-center justify-center font-mono text-lg font-extrabold text-white shadow-md"
+                        style={{ backgroundColor: sdg.color }}
+                      >
+                        {sdg.number}
+                      </span>
+                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#FDE68A] bg-black/30 px-2 py-0.5 rounded">UN Target</span>
+                    </div>
+                    <h4 className="font-serif text-base font-bold text-white mb-1.5">
+                      {sdg.title}
+                    </h4>
+                    <p className="text-[11px] text-[#ECFDF5]/80 leading-relaxed">
+                      {sdg.desc}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-2.5 border-t border-white/15 flex items-center gap-1.5 text-[10px] text-[#FBBF24] font-bold">
+                    <CheckCircle2 className="w-3 h-3 text-[#10B981]" />
+                    <span>Auditable Indicator</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Cascading Principle Bottom Strip inside the First Page box */}
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#ECFDF5] relative z-10">
+              <div className="flex items-center gap-3">
+                <Award className="w-6 h-6 text-[#FBBF24] flex-shrink-0" />
+                <span>We adhere strictly to the European Cascading Principle for Wood: solid wood products first, repair second, clean energy only as absolute last resort.</span>
+              </div>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="px-5 py-2.5 rounded-full bg-[#FBBF24] text-[#0B1E17] font-bold hover:bg-white transition-all flex-shrink-0 cursor-pointer shadow-md text-xs"
+              >
+                Inquire on Policy Brief
+              </button>
+            </div>
+          </div>
+
+        </div>
+
         {/* Organic Flow SVG Wave Divider transitioning into The Journey (#journey) */}
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
           <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#F4F8F5]">
-            <path d="M0,0 C150,90 350,-40 500,50 C650,140 900,10 1200,40 L1200,120 L0,120 Z" fill="currentColor"></path>
+            <path d="M0,0 C200,80 400,-30 650,60 C900,150 1100,20 1200,40 L1200,120 L0,120 Z" fill="currentColor"></path>
           </svg>
         </div>
       </section>
@@ -1619,40 +1942,551 @@ export default function App() {
 
         </div>
 
-        {/* Organic Flow SVG Wave Divider transitioning into Why It Matters (#impact) */}
+        {/* Organic Flow SVG Wave Divider transitioning into Stakeholders (#stakeholders) */}
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#0B1E17]">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#E8EFEB]">
             <path d="M0,0 C300,90 600,-40 900,50 C1050,90 1150,20 1200,30 L1200,120 L0,120 Z" fill="currentColor"></path>
           </svg>
         </div>
       </section>
 
       {/* =====================================================================
-          WHY IT MATTERS (Triple-Bottom-Line: Social, Economic, Environmental)
+          BENEFICIARIES & STAKEHOLDERS (#stakeholders - COMES RIGHT AFTER JOURNEY)
           ===================================================================== */}
-      <section id="impact" className="relative py-20 md:py-32 bg-gradient-to-b from-[#E8EFEB] via-[#F4F8F5] to-[#F4F8F5]">
+      <section id="stakeholders" className="relative py-20 md:py-32 bg-gradient-to-b from-[#E8EFEB] via-[#F4F8F5] to-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#064E3B] bg-[#10B981]/15 px-4 py-1.5 rounded-full border border-[#10B981]/25">
-              Triple-Bottom-Line Impact
+            <span data-flow="up" className="flow-reveal-up text-xs uppercase font-bold tracking-widest text-[#064E3B] bg-[#10B981]/15 px-4 py-1.5 rounded-full border border-[#10B981]/25">
+              Shared Circular Value
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-4">
-              Social, Economic & Environmental Value
+            <h2 data-flow="up" className="flow-reveal-up flow-delay-100 font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-4">
+              Beneficiaries & Stakeholders
             </h2>
-            <p className="text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
-              Felled urban trees are not municipal waste—they are carbon stores, artisan timber, and community capital. Here is how our initiative delivers measurable value across three vital dimensions.
+            <p data-flow="up" className="flow-reveal-up flow-delay-200 text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
+              Our non-profit initiative acts as the connective tissue joining municipalities, environmental advocates, communities, and regional sawmills into one transparent circular value chain.
             </p>
           </div>
 
-          {/* Three Pillar Cards */}
+          {/* PART 1: 4 Beneficiaries Grid (From Image 1) */}
+          <div data-flow="up" className="flow-reveal-up flow-delay-300 grid grid-cols-1 md:grid-cols-2 gap-6 mb-20 max-w-5xl mx-auto">
+            
+            {/* Beneficiary 1: Government & regulatory */}
+            <div className="p-7 rounded-3xl bg-[#FAF8F5] border-2 border-[#D97706]/30 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+              <div>
+                <div className="flex items-center gap-4 mb-4 pb-3 border-b border-[#D97706]/20">
+                  <div className="w-12 h-12 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shadow-md flex-shrink-0">
+                    <Building2 className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-[#0B1E17]">Government & regulatory</h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#0F231C]/85 font-medium leading-relaxed">
+                  New source of revenue at minimal added cost while achieving mandatory municipal circularity & carbon storage targets.
+                </p>
+              </div>
+            </div>
+
+            {/* Beneficiary 2: Environmental & advocacy */}
+            <div className="p-7 rounded-3xl bg-[#FAF8F5] border-2 border-[#D97706]/30 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+              <div>
+                <div className="flex items-center gap-4 mb-4 pb-3 border-b border-[#D97706]/20">
+                  <div className="w-12 h-12 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shadow-md flex-shrink-0">
+                    <Trees className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-[#0B1E17]">Environmental & advocacy</h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#0F231C]/85 font-medium leading-relaxed">
+                  Access to rare, high-value hardwoods with an interesting story, preserving urban tree lineages and biogenic CO₂.
+                </p>
+              </div>
+            </div>
+
+            {/* Beneficiary 3: Community */}
+            <div className="p-7 rounded-3xl bg-[#FAF8F5] border-2 border-[#D97706]/30 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+              <div>
+                <div className="flex items-center gap-4 mb-4 pb-3 border-b border-[#D97706]/20">
+                  <div className="w-12 h-12 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shadow-md flex-shrink-0">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-[#0B1E17]">Community</h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#0F231C]/85 font-medium leading-relaxed">
+                  A visible, local sustainable story of a city tree given a second life in public parks, schools, and civic libraries.
+                </p>
+              </div>
+            </div>
+
+            {/* Beneficiary 4: Industry & supply chain */}
+            <div className="p-7 rounded-3xl bg-[#FAF8F5] border-2 border-[#D97706]/30 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1">
+              <div>
+                <div className="flex items-center gap-4 mb-4 pb-3 border-b border-[#D97706]/20">
+                  <div className="w-12 h-12 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shadow-md flex-shrink-0">
+                    <Wrench className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-[#0B1E17]">Industry & supply chain</h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#0F231C]/85 font-medium leading-relaxed">
+                  Point of contact and processing partner, connecting regional sawmills and wood artisans directly with steady municipal supply.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* PART 2: Interactive Exchange Panels (Detailed Input vs Output Tabs) */}
+          <div data-flow="up" className="flow-reveal-up mb-8">
+            <div className="text-center mb-8">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#064E3B] font-bold block mb-2">Deep Dive Interactive Matrix</span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">What Each Partner Gives & Gets</h3>
+              
+              <div className="mt-6 inline-flex p-2 rounded-2xl bg-white/80 backdrop-blur-md border border-[#10B981]/25 shadow-md max-w-full overflow-x-auto gap-2">
+                {[
+                  { id: "municipalities", label: "For Municipalities", icon: Building2 },
+                  { id: "homeowners", label: "For Homeowners", icon: Home },
+                  { id: "makers", label: "For Sawmills & Makers", icon: Wrench }
+                ].map((tab) => {
+                  const TabIcon = tab.icon;
+                  const isSelected = activeStakeholder === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveStakeholder(tab.id)}
+                      className={`px-5 py-3 rounded-xl font-serif font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                        isSelected
+                          ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white shadow-lg shadow-[#064E3B]/25'
+                          : 'text-[#0B1E17] hover:text-[#064E3B] hover:bg-[#10B981]/10'
+                      }`}
+                    >
+                      <TabIcon className={`w-4 h-4 ${isSelected ? 'text-[#FDE68A]' : 'text-[#059669]'}`} />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {(() => {
+              const panel = STAKEHOLDER_PANELS[activeStakeholder];
+              const PanelIcon = panel.icon;
+              return (
+                <div className="glass-panel bg-white/90 backdrop-blur-2xl rounded-3xl border-2 border-[#10B981]/25 p-8 sm:p-12 shadow-2xl animate-fadeIn">
+                  
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-[#10B981]/20">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D97706] to-[#B45309] text-white flex items-center justify-center shadow-lg flex-shrink-0">
+                        <PanelIcon className="w-8 h-8" />
+                      </div>
+                      <div>
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#D97706] block">{panel.badge}</span>
+                        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">{panel.title}</h3>
+                      </div>
+                    </div>
+                    
+                    <p className="text-sm font-medium text-[#064E3B] md:max-w-xs italic">
+                      {panel.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-10">
+                    <div className="bg-gradient-to-br from-[#E8EFEB] to-[#ECFDF5] p-6 sm:p-8 rounded-3xl border border-[#10B981]/20 shadow-sm">
+                      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#10B981]/20">
+                        <div className="w-7 h-7 rounded-xl bg-[#D97706] text-white flex items-center justify-center text-xs font-bold shadow-sm">1</div>
+                        <h4 className="font-serif text-lg font-bold text-[#0B1E17]">What You Contribute (Input)</h4>
+                      </div>
+                      <div className="space-y-6">
+                        {panel.gives.map((item, i) => (
+                          <div key={i} className="flex items-start gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-[#D97706] flex-shrink-0 mt-0.5" />
+                            <div>
+                              <h5 className="text-sm font-bold text-[#0B1E17]">{item.title}</h5>
+                              <p className="text-xs sm:text-sm text-[#0F231C]/80 leading-relaxed mt-1">{item.desc}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-[#064E3B] to-[#0B1E17] text-white p-6 sm:p-8 rounded-3xl border border-[#10B981]/30 shadow-xl">
+                      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#10B981]/30">
+                        <div className="w-7 h-7 rounded-xl bg-[#FBBF24] text-[#0B1E17] flex items-center justify-center text-xs font-bold shadow-sm">2</div>
+                        <h4 className="font-serif text-lg font-bold text-white">What You Gain (Value & Impact)</h4>
+                      </div>
+                      <div className="space-y-6">
+                        {panel.gets.map((item, i) => (
+                          <div key={i} className="flex items-start gap-3">
+                            <CheckCircle2 className="w-5 h-5 text-[#FBBF24] flex-shrink-0 mt-0.5" />
+                            <div>
+                              <h5 className="text-sm font-bold text-white">{item.title}</h5>
+                              <p className="text-xs sm:text-sm text-[#ECFDF5]/85 leading-relaxed mt-1">{item.desc}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-[#10B981]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <span className="text-xs font-medium text-[#064E3B] flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-[#10B981]" />
+                      Standard non-profit cooperation agreement compliant with municipal & regional regulations.
+                    </span>
+
+                    <button
+                      onClick={() => {
+                        if (panel.ctaAction === 'homeowner') {
+                          setTreeRemovalModalOpen(true);
+                        } else {
+                          setContactAudience(panel.ctaAction);
+                          scrollToSection('contact');
+                        }
+                      }}
+                      className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D97706] to-[#B45309] text-white font-serif font-bold text-sm sm:text-base hover:from-[#B45309] hover:to-[#92400E] shadow-lg hover:shadow-xl shadow-[#D97706]/25 transition-all cursor-pointer flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
+                    >
+                      <span>{panel.ctaText}</span>
+                      <ArrowRight className="w-4 h-4 text-[#FDE68A]" />
+                    </button>
+                  </div>
+
+                </div>
+              );
+            })()}
+          </div>
+
+        </div>
+
+        {/* Organic Flow SVG Wave Divider transitioning into Expected Impact Graphs (#impact) */}
+        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#FAF8F5]">
+            <path d="M0,0 C300,90 600,-40 900,50 C1050,90 1150,20 1200,30 L1200,120 L0,120 Z" fill="currentColor"></path>
+          </svg>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          EXPECTED IMPACT GRAPHS & TRIPLE-BOTTOM-LINE (#impact - COMES RIGHT AFTER STAKEHOLDERS)
+          ===================================================================== */}
+      <section id="impact" className="relative py-20 md:py-32 bg-[#FAF8F5] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span data-flow="up" className="flow-reveal-up text-xs uppercase font-bold tracking-widest text-[#D97706] bg-[#F59E0B]/15 px-4 py-1.5 rounded-full border border-[#F59E0B]/25">
+              Auditable Pilot & Economic Analysis
+            </span>
+            <h2 data-flow="up" className="flow-reveal-up flow-delay-100 font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-4">
+              Expected Impact Graphs & Triple-Bottom-Line
+            </h2>
+            <p data-flow="up" className="flow-reveal-up flow-delay-200 text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
+              Felled urban trees are not municipal waste—they are high-value artisan timber, vital biogenic carbon sinks, and powerful modifiers of civic health and indoor air quality.
+            </p>
+
+            {/* Graph Tab Switcher */}
+            <div className="mt-8 inline-flex p-1.5 rounded-2xl bg-[#E8EFEB] border border-[#10B981]/25 shadow-inner gap-1.5 max-w-full overflow-x-auto">
+              <button
+                onClick={() => setActiveImpactTab("all")}
+                className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap ${
+                  activeImpactTab === "all"
+                    ? "bg-[#064E3B] text-white shadow-md"
+                    : "text-[#0B1E17] hover:bg-white/60"
+                }`}
+              >
+                📊 All Impact Graphs
+              </button>
+              <button
+                onClick={() => setActiveImpactTab("economic")}
+                className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap ${
+                  activeImpactTab === "economic"
+                    ? "bg-[#064E3B] text-white shadow-md"
+                    : "text-[#0B1E17] hover:bg-white/60"
+                }`}
+              >
+                💰 Economical Impact & Setup Budget
+              </button>
+              <button
+                onClick={() => setActiveImpactTab("sustainability")}
+                className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap ${
+                  activeImpactTab === "sustainability"
+                    ? "bg-[#064E3B] text-white shadow-md"
+                    : "text-[#0B1E17] hover:bg-white/60"
+                }`}
+              >
+                🌿 Sustainability, Health & Air Quality
+              </button>
+            </div>
+          </div>
+
+          {/* PART 1: ECONOMICAL IMPACT & SETUP ALLOCATION GRAPHS (From Image 3) */}
+          {(activeImpactTab === "all" || activeImpactTab === "economic") && (
+            <div data-flow="up" className="flow-reveal-up mb-20">
+              <div className="flex items-center justify-center gap-2 mb-8">
+                <span className="w-8 h-8 rounded-full bg-[#D97706]/15 text-[#D97706] flex items-center justify-center font-bold text-sm">€</span>
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#064E3B]">Economical Impact & Setup Allocation Graphs</h3>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                {/* Graph 1: Value Uplift Comparison (Revenue Potential per 1 m³) */}
+                <div className="lg:col-span-6 bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-[#10B981]/25 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <span className="text-[11px] font-mono font-bold uppercase bg-[#D1FAE5] text-[#064E3B] px-2.5 py-1 rounded">Revenue Potential per 1 m³ of Urban Wood</span>
+                    <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1E17] mt-3 mb-6">Value Uplift Comparison</h4>
+                    
+                    {/* Visual Bar Chart Container */}
+                    <div className="h-64 sm:h-72 border-b border-l border-gray-300 relative pt-6 pb-2 px-4 flex items-end justify-around gap-4 bg-gray-50/50 rounded-tr-xl">
+                      
+                      {/* Bar 1: Firewood */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs sm:text-sm font-bold font-mono text-gray-700 mb-2 group-hover:scale-110 transition-transform">€115 /m³</span>
+                        <div className="w-full max-w-[80px] h-[32px] sm:h-[38px] bg-red-500 rounded-t-lg shadow-md flex items-center justify-center transition-all duration-500 hover:bg-red-600" />
+                        <span className="text-[10px] sm:text-xs font-bold text-gray-600 mt-2 text-center leading-tight">Firewood<br/><span className="text-[9px] font-normal text-gray-500">(Waste Route)</span></span>
+                      </div>
+
+                      {/* Bar 2: Standard Hardwood */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs sm:text-sm font-bold font-mono text-blue-700 mb-2 group-hover:scale-110 transition-transform">€600 /m³</span>
+                        <div className="w-full max-w-[80px] h-[130px] sm:h-[155px] bg-blue-500 rounded-t-lg shadow-md flex items-center justify-center transition-all duration-500 hover:bg-blue-600" />
+                        <span className="text-[10px] sm:text-xs font-bold text-gray-600 mt-2 text-center leading-tight">Standard Hardwood<br/><span className="text-[9px] font-normal text-gray-500">(Conservative)</span></span>
+                      </div>
+
+                      {/* Bar 3: Premium Oak/Walnut */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs sm:text-sm font-bold font-mono text-[#059669] mb-2 group-hover:scale-110 transition-transform">€1,100 /m³</span>
+                        <div className="w-full max-w-[80px] h-[200px] sm:h-[235px] bg-gradient-to-t from-[#064E3B] to-[#10B981] rounded-t-lg shadow-xl flex items-center justify-center transition-all duration-500 hover:brightness-110" />
+                        <span className="text-[10px] sm:text-xs font-bold text-[#064E3B] mt-2 text-center leading-tight">Premium Oak/Walnut<br/><span className="text-[9px] font-normal text-gray-500">(High-Grade)</span></span>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-gray-200 text-xs text-[#0F231C]/80 flex items-center justify-between">
+                    <span>💡 <strong>Economic Multiplier:</strong> +9.5x value generation compared to municipal firewood incineration.</span>
+                  </div>
+                </div>
+
+                {/* Graph 2: Setup Cost Allocation (Midpoint Total: €6,600) */}
+                <div className="lg:col-span-6 bg-white/95 rounded-3xl p-6 sm:p-8 border-2 border-[#10B981]/25 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <span className="text-[11px] font-mono font-bold uppercase bg-[#FEF3C7] text-[#B45309] px-2.5 py-1 rounded">Lean Hub Economics</span>
+                    <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1E17] mt-3 mb-1">Setup Cost Allocation (Midpoint Total: €6,600)</h4>
+                    <p className="text-xs text-gray-600 italic mb-6">(All logistics, facility, and software are in-kind contributions via municipal partners)</p>
+
+                    {/* Visual Progress Bar Breakdown (Representing Pie Chart) */}
+                    <div className="space-y-3">
+                      {/* Bar 1: Design Bank */}
+                      <div>
+                        <div className="flex justify-between text-xs font-bold mb-1">
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-blue-600 inline-block"/> Design Bank (€2,400)</span>
+                          <span className="font-mono">36.4%</span>
+                        </div>
+                        <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-blue-600 rounded-full" style={{ width: "36.4%" }} />
+                        </div>
+                      </div>
+
+                      {/* Bar 2: Contingency */}
+                      <div>
+                        <div className="flex justify-between text-xs font-bold mb-1">
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"/> Contingency (€1,800)</span>
+                          <span className="font-mono">27.3%</span>
+                        </div>
+                        <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-emerald-500 rounded-full" style={{ width: "27.3%" }} />
+                        </div>
+                      </div>
+
+                      {/* Bar 3: Website & Brand */}
+                      <div>
+                        <div className="flex justify-between text-xs font-bold mb-1">
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-slate-700 inline-block"/> Website & Brand (€900)</span>
+                          <span className="font-mono">13.6%</span>
+                        </div>
+                        <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-slate-700 rounded-full" style={{ width: "13.6%" }} />
+                        </div>
+                      </div>
+
+                      {/* Bar 4: Certifications */}
+                      <div>
+                        <div className="flex justify-between text-xs font-bold mb-1">
+                          <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-600 inline-block"/> Certifications (€800)</span>
+                          <span className="font-mono">12.1%</span>
+                        </div>
+                        <div className="w-full h-3.5 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-purple-600 rounded-full" style={{ width: "12.1%" }} />
+                        </div>
+                      </div>
+
+                      {/* Bar 5: Marketing/PR & NGO */}
+                      <div className="grid grid-cols-2 gap-4 pt-1">
+                        <div>
+                          <div className="flex justify-between text-[11px] font-bold mb-1">
+                            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"/> Marketing/PR (€400)</span>
+                            <span className="font-mono">6.1%</span>
+                          </div>
+                          <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div className="h-full bg-amber-500 rounded-full" style={{ width: "6.1%" }} />
+                          </div>
+                        </div>
+                        <div>
+                          <div className="flex justify-between text-[11px] font-bold mb-1">
+                            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block"/> NGO Reg. (€300)</span>
+                            <span className="font-mono">4.5%</span>
+                          </div>
+                          <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div className="h-full bg-yellow-400 rounded-full" style={{ width: "4.5%" }} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-gray-200 text-xs text-[#0F231C]/80 flex items-center justify-between">
+                    <span>⚡ <strong>Minimal Capital Barrier:</strong> Replicable city hub setup for just €6.6k midpoint budget.</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          )}
+
+          {/* PART 2: SUSTAINABILITY, ENVIRONMENTAL & HEALTH IMPACT GRAPHS (From Image 2) */}
+          {(activeImpactTab === "all" || activeImpactTab === "sustainability") && (
+            <div data-flow="up" className="flow-reveal-up mb-20">
+              <div className="flex items-center justify-center gap-2 mb-8">
+                <span className="w-8 h-8 rounded-full bg-[#10B981]/15 text-[#064E3B] flex items-center justify-center font-bold text-sm">🌿</span>
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#064E3B]">Sustainability, Health & Air Quality Impact Graphs</h3>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                
+                {/* Chart 1: Economic Cost of Air Pollution in the UK (£ Billions) */}
+                <div className="bg-white/95 rounded-3xl p-6 border-2 border-[#10B981]/25 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#0B1E17] mb-6 text-center">
+                      Economic Cost of Air Pollution in the UK (£ Billions)
+                    </h4>
+                    
+                    <div className="h-56 border-b border-l border-gray-300 relative px-4 pt-4 pb-2 flex items-end justify-around gap-6 bg-gray-50/60 rounded-tr-xl">
+                      
+                      {/* Bar 1: Base Estimate */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs font-bold font-mono text-pink-700 mb-1 group-hover:scale-110 transition-transform">£27B</span>
+                        <div className="w-full max-w-[65px] h-[115px] bg-pink-400 rounded-t-lg shadow-md transition-all hover:bg-pink-500" />
+                        <span className="text-[10px] font-bold text-gray-700 mt-2 text-center leading-tight">Base Estimate<br/><span className="text-[9px] font-normal text-gray-500">(2019)</span></span>
+                      </div>
+
+                      {/* Bar 2: Wider Impacts */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs font-bold font-mono text-red-700 mb-1 group-hover:scale-110 transition-transform">£50B</span>
+                        <div className="w-full max-w-[65px] h-[195px] bg-red-600 rounded-t-lg shadow-xl transition-all hover:bg-red-700" />
+                        <span className="text-[10px] font-bold text-gray-700 mt-2 text-center leading-tight">Including Wider<br/>Impacts <span className="text-[9px] font-normal text-gray-500">(e.g., dementia)</span></span>
+                      </div>
+
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-gray-600 mt-4 leading-relaxed italic border-t pt-2.5">
+                    Urban tree preservation & natural carbon retention mitigates particulate pollution & relieves UK healthcare cost burdens.
+                  </p>
+                </div>
+
+                {/* Chart 2: Estimated Deaths Attributed to Air Pollution */}
+                <div className="bg-white/95 rounded-3xl p-6 border-2 border-[#10B981]/25 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#0B1E17] mb-6 text-center">
+                      Estimated Deaths Attributed to Air Pollution
+                    </h4>
+                    
+                    <div className="h-56 border-b border-l border-gray-300 relative px-4 pt-4 pb-2 flex items-end justify-around gap-6 bg-gray-50/60 rounded-tr-xl">
+                      
+                      {/* Bar 1: UK Annual Estimate */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs font-bold font-mono text-sky-700 mb-1 group-hover:scale-110 transition-transform">30,000</span>
+                        <div className="w-full max-w-[65px] h-[65px] bg-sky-400 rounded-t-lg shadow-md transition-all hover:bg-sky-500" />
+                        <span className="text-[10px] font-bold text-gray-700 mt-2 text-center leading-tight">UK Annual Estimate<br/><span className="text-[9px] font-normal text-gray-500">(2025)</span></span>
+                      </div>
+
+                      {/* Bar 2: Europe Household Pollution */}
+                      <div className="flex flex-col items-center flex-1 group">
+                        <span className="text-xs font-bold font-mono text-blue-800 mb-1 group-hover:scale-110 transition-transform">154,000</span>
+                        <div className="w-full max-w-[65px] h-[195px] bg-blue-600 rounded-t-lg shadow-xl transition-all hover:bg-blue-700" />
+                        <span className="text-[10px] font-bold text-gray-700 mt-2 text-center leading-tight">Europe Household<br/>Pollution <span className="text-[9px] font-normal text-gray-500">(2019)</span></span>
+                      </div>
+
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-gray-600 mt-4 leading-relaxed italic border-t pt-2.5">
+                    Stopping tree incineration prevents thousands of metric tons of toxic airborne soot and fine household particulates.
+                  </p>
+                </div>
+
+                {/* Chart 3: Average Time Spent by UK Population */}
+                <div className="bg-white/95 rounded-3xl p-6 border-2 border-[#10B981]/25 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#0B1E17] mb-6 text-center">
+                      Average Time Spent by UK Population
+                    </h4>
+                    
+                    {/* Visual Donut / Pie Progress Representation */}
+                    <div className="py-6 space-y-4">
+                      <div className="w-full h-16 rounded-2xl flex overflow-hidden shadow-lg border border-gray-200">
+                        <div className="w-[85%] bg-amber-400 text-amber-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 transition-all hover:brightness-105">
+                          <span>85% Indoors</span>
+                        </div>
+                        <div className="w-[15%] bg-indigo-200 text-indigo-900 font-bold text-xs flex items-center justify-center transition-all hover:brightness-105">
+                          <span>15%</span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-xs font-bold pt-2">
+                        <div className="flex items-center gap-2">
+                          <span className="w-3 h-3 rounded-full bg-amber-400 inline-block shadow-2xs" />
+                          <span>Time Spent Indoors (85%)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-3 h-3 rounded-full bg-indigo-200 inline-block shadow-2xs" />
+                          <span>Outdoors / Other (15%)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-auto pt-3 border-t border-gray-200 text-[11px] text-[#064E3B] font-bold leading-relaxed bg-[#ECFDF5] p-3 rounded-xl">
+                    ✓ Why Indoor Furniture Matters: Because we spend 85% of our lives indoors, natural non-toxic wood furniture directly purifies indoor air and prevents VOC off-gassing.
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Health Callout Banner */}
+              <div className="bg-gradient-to-r from-[#064E3B] to-[#042F2E] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#10B981]/40 flex flex-col md:flex-row items-center gap-6">
+                <div className="w-14 h-14 rounded-2xl bg-[#FBBF24] text-[#0B1E17] flex items-center justify-center font-bold text-2xl flex-shrink-0 shadow-lg">
+                  🛡️
+                </div>
+                <div>
+                  <h4 className="font-serif text-lg sm:text-xl font-bold text-white mb-1">
+                    The Direct Link: Urban Wood Furnishings & Civic Health
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#ECFDF5]/85 leading-relaxed">
+                    When urban trees are chipped and burned, biogenic carbon is instantly converted into greenhouse gases and airborne particulates that drive systemic respiratory illness and healthcare burdens (£50B+ in the UK). By transforming these urban hardwoods into solid wood desks, seating, and civic library interiors, we lock <strong className="text-[#FBBF24]">1.6 tons of CO₂ per m³</strong> permanently while eliminating synthetic formaldehyde resins inside the indoor environments where people spend 85% of their lives.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* PART 3: TRIPLE-BOTTOM-LINE CARDS & PILOT GOALS STRIP */}
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h3 className="font-serif text-2xl sm:text-4xl font-bold text-[#0B1E17]">
+              Social, Economic & Environmental Pillars
+            </h3>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             {IMPACT_CARDS.map((card, idx) => {
               const IconComponent = card.icon;
               return (
                 <div 
                   key={idx}
-                  className="glass-card bg-white/85 rounded-3xl p-8 border border-[#10B981]/25 shadow-lg hover:shadow-2xl flex flex-col justify-between transition-all duration-400 transform hover:-translate-y-2 relative overflow-hidden group"
+                  className="glass-card bg-white/90 rounded-3xl p-8 border border-[#10B981]/25 shadow-lg hover:shadow-2xl flex flex-col justify-between transition-all duration-400 transform hover:-translate-y-2 relative overflow-hidden group"
                 >
                   <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-br from-transparent via-[#10B981]/10 to-[#F59E0B]/15 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500" />
                   
@@ -1779,7 +2613,7 @@ export default function App() {
 
         </div>
 
-        {/* Organic Flow SVG Wave Divider transitioning into Provenance (#provenance) */}
+        {/* Organic Flow SVG Wave Divider transitioning into Bespoke Custom Studio (#studio) */}
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
           <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#FAF8F5]">
             <path d="M0,0 C250,100 500,-30 750,60 C1000,150 1100,10 1200,40 L1200,120 L0,120 Z" fill="currentColor"></path>
@@ -2750,228 +3584,7 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          STAKEHOLDER EXCHANGE PANELS (For Municipalities / Owners / Makers)
-          ===================================================================== */}
-      <section id="stakeholders" className="relative py-20 md:py-32 bg-gradient-to-b from-[#F4F8F5] via-[#E8EFEB] to-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#064E3B] bg-[#10B981]/15 px-4 py-1.5 rounded-full border border-[#10B981]/25">
-              Shared Circular Value
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-4">
-              What Each Partner Gives & Gets
-            </h2>
-            <p className="text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
-              Our non-profit initiative acts as the connective tissue joining municipalities, arborists, sawmills, and regional makers into one transparent circular value chain.
-            </p>
-
-            <div className="mt-8 inline-flex p-2 rounded-2xl bg-white/80 backdrop-blur-md border border-[#10B981]/25 shadow-md max-w-full overflow-x-auto gap-2">
-              {[
-                { id: "municipalities", label: "For Municipalities", icon: Building2 },
-                { id: "homeowners", label: "For Homeowners", icon: Home },
-                { id: "makers", label: "For Sawmills & Makers", icon: Wrench }
-              ].map((tab) => {
-                const TabIcon = tab.icon;
-                const isSelected = activeStakeholder === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveStakeholder(tab.id)}
-                    className={`px-5 py-3 rounded-xl font-serif font-bold text-sm sm:text-base transition-all duration-300 cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-                      isSelected
-                        ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white shadow-lg shadow-[#064E3B]/25'
-                        : 'text-[#0B1E17] hover:text-[#064E3B] hover:bg-[#10B981]/10'
-                    }`}
-                  >
-                    <TabIcon className={`w-4 h-4 ${isSelected ? 'text-[#FDE68A]' : 'text-[#059669]'}`} />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {(() => {
-            const panel = STAKEHOLDER_PANELS[activeStakeholder];
-            const PanelIcon = panel.icon;
-            return (
-              <div className="glass-panel bg-white/90 backdrop-blur-2xl rounded-3xl border-2 border-[#10B981]/25 p-8 sm:p-12 shadow-2xl animate-fadeIn">
-                
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-[#10B981]/20">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D97706] to-[#B45309] text-white flex items-center justify-center shadow-lg flex-shrink-0">
-                      <PanelIcon className="w-8 h-8" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#D97706] block">{panel.badge}</span>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">{panel.title}</h3>
-                    </div>
-                  </div>
-                  
-                  <p className="text-sm font-medium text-[#064E3B] md:max-w-xs italic">
-                    {panel.subtitle}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-10">
-                  <div className="bg-gradient-to-br from-[#E8EFEB] to-[#ECFDF5] p-6 sm:p-8 rounded-3xl border border-[#10B981]/20 shadow-sm">
-                    <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#10B981]/20">
-                      <div className="w-7 h-7 rounded-xl bg-[#D97706] text-white flex items-center justify-center text-xs font-bold shadow-sm">1</div>
-                      <h4 className="font-serif text-lg font-bold text-[#0B1E17]">What You Contribute (Input)</h4>
-                    </div>
-                    <div className="space-y-6">
-                      {panel.gives.map((item, i) => (
-                        <div key={i} className="flex items-start gap-3">
-                          <CheckCircle2 className="w-5 h-5 text-[#D97706] flex-shrink-0 mt-0.5" />
-                          <div>
-                            <h5 className="text-sm font-bold text-[#0B1E17]">{item.title}</h5>
-                            <p className="text-xs sm:text-sm text-[#0F231C]/80 leading-relaxed mt-1">{item.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-[#064E3B] to-[#0B1E17] text-white p-6 sm:p-8 rounded-3xl border border-[#10B981]/30 shadow-xl">
-                    <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#10B981]/30">
-                      <div className="w-7 h-7 rounded-xl bg-[#FBBF24] text-[#0B1E17] flex items-center justify-center text-xs font-bold shadow-sm">2</div>
-                      <h4 className="font-serif text-lg font-bold text-white">What You Gain (Value & Impact)</h4>
-                    </div>
-                    <div className="space-y-6">
-                      {panel.gets.map((item, i) => (
-                        <div key={i} className="flex items-start gap-3">
-                          <CheckCircle2 className="w-5 h-5 text-[#FBBF24] flex-shrink-0 mt-0.5" />
-                          <div>
-                            <h5 className="text-sm font-bold text-white">{item.title}</h5>
-                            <p className="text-xs sm:text-sm text-[#ECFDF5]/85 leading-relaxed mt-1">{item.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-[#10B981]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <span className="text-xs font-medium text-[#064E3B] flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                    Standard non-profit cooperation agreement compliant with municipal & regional regulations.
-                  </span>
-
-                  <button
-                    onClick={() => {
-                      if (panel.ctaAction === 'homeowner') {
-                        setTreeRemovalModalOpen(true);
-                      } else {
-                        setContactAudience(panel.ctaAction);
-                        scrollToSection('contact');
-                      }
-                    }}
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#D97706] to-[#B45309] text-white font-serif font-bold text-sm sm:text-base hover:from-[#B45309] hover:to-[#92400E] shadow-lg hover:shadow-xl shadow-[#D97706]/25 transition-all cursor-pointer flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
-                  >
-                    <span>{panel.ctaText}</span>
-                    <ArrowRight className="w-4 h-4 text-[#FDE68A]" />
-                  </button>
-                </div>
-
-              </div>
-            );
-          })()}
-
-        </div>
-
-        {/* Organic Flow SVG Wave Divider transitioning into Alignment (#alignment) */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#064E3B]">
-            <path d="M0,0 C300,90 600,-40 900,50 C1050,90 1150,20 1200,30 L1200,120 L0,120 Z" fill="currentColor"></path>
-          </svg>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SDG & EU GREEN DEAL ALIGNMENT STRIP
-          ===================================================================== */}
-      <section id="alignment" className="relative py-20 md:py-28 bg-gradient-to-br from-[#064E3B] via-[#0B1E17] to-[#042F2E] text-white relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-[#10B981]/20 blur-3xl rounded-full pointer-events-none animate-pulse-glow" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#FBBF24] bg-white/10 px-4 py-1.5 rounded-full border border-white/20 shadow-sm">
-              Policy & SDG Framework
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-white mt-4 mb-4">
-              European Green Deal & SDG Alignment
-            </h2>
-            <p className="text-sm sm:text-base text-[#ECFDF5]/85 leading-relaxed">
-              Second Life for Urban Trees directly implements the <strong className="text-white">EU Circular Economy Action Plan (CEAP)</strong> and the <strong className="text-white">European Green Deal</strong> by shifting urban biomass from thermal energy recovery (incineration) to long-term biogenic carbon storage in high-value products.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {SDG_ALIGNMENT.map((sdg) => (
-              <div
-                key={sdg.number}
-                className="bg-white/10 backdrop-blur-xl rounded-3xl p-6 border border-white/15 flex flex-col justify-between hover:border-[#FBBF24]/60 transition-all duration-300 transform hover:-translate-y-1.5 shadow-lg group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span 
-                      className="w-13 h-13 rounded-2xl flex items-center justify-center font-mono text-xl font-extrabold text-white shadow-lg group-hover:scale-110 transition-transform duration-300"
-                      style={{ backgroundColor: sdg.color }}
-                    >
-                      {sdg.number}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-[#FDE68A] bg-black/25 px-2.5 py-1 rounded-md">UN SDG Target</span>
-                  </div>
-                  <h3 className="font-serif text-lg font-bold text-white mb-2 group-hover:text-[#FBBF24] transition-colors">
-                    {sdg.title}
-                  </h3>
-                  <p className="text-xs text-[#ECFDF5]/80 leading-relaxed">
-                    {sdg.desc}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-white/15 flex items-center gap-1.5 text-[11px] text-[#FBBF24] font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-                  <span>Auditable Pilot Indicator</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="glass-panel bg-white/95 text-[#0B1E17] rounded-3xl p-6 sm:p-8 border-2 border-[#10B981]/30 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-13 h-13 rounded-2xl bg-[#064E3B] text-white flex items-center justify-center flex-shrink-0 shadow-md">
-                <Award className="w-7 h-7 text-[#FBBF24]" />
-              </div>
-              <div>
-                <h4 className="font-serif font-bold text-lg sm:text-xl text-[#0B1E17]">Cascading Principle & Circular Economy Compliance</h4>
-                <p className="text-xs sm:text-sm text-[#0F231C]/80 mt-0.5">
-                  Our timber grading adheres strictly to the European Cascading Principle for Wood: solid wood furniture first, joinery repair second, clean energy recovery only as absolute last resort.
-                </p>
-              </div>
-            </div>
-
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-6 py-3.5 rounded-full bg-gradient-to-r from-[#D97706] to-[#B45309] text-white text-xs font-bold hover:from-[#B45309] hover:to-[#92400E] transition-all flex-shrink-0 cursor-pointer shadow-lg shadow-[#D97706]/25 whitespace-nowrap transform hover:-translate-y-0.5"
-            >
-              Download Policy Brief (PDF)
-            </button>
-          </div>
-
-        </div>
-
-        {/* Organic Flow SVG Wave Divider transitioning into About (#about) */}
-        <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-12 sm:h-20 text-[#FAF8F5]">
-            <path d="M0,0 C300,80 600,-40 900,60 C1050,110 1150,20 1200,30 L1200,120 L0,120 Z" fill="currentColor"></path>
-          </svg>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          ABOUT THE INITIATIVE, FOUNDING TEAM (Ade, Gagan, Tofael, Filip) & COMMS PLAN
+          ABOUT THE CONSORTIUM, FOUNDING TEAM (Ade, Gagan, Tofael, Filip) & COMMS PLAN
           ===================================================================== */}
       <section id="about" className="relative py-20 md:py-32 bg-[#FAF8F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -2982,33 +3595,24 @@ export default function App() {
                 About the Consortium
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#0B1E17] mt-4 mb-6 leading-tight">
-                Aim, Objectives & Our Four Fundamental Principles.
+                Consortium Execution & Multi-Channel Communication Plan
               </h2>
               <div className="space-y-4 text-base sm:text-lg text-[#0F231C]/85 leading-relaxed">
                 <p>
-                  The goal of <strong className="text-[#064E3B] font-bold">Second Life for Urban Trees</strong> is to provide felled city trees with a second chance at life by turning them into usable public products rather than wasting them or burning them for less productive purposes.
+                  To successfully deliver our circular model across municipal boundaries, we combine strong community outreach with structured stakeholder workflows and educational digital storytelling.
                 </p>
                 <p>
-                  Our main vision is to establish a circular economy that makes cities greener and more self-sufficient by converting tree removals into long-term public benefits. We operate on four fundamental tenets:
+                  Our execution framework ensures every felled tree is tracked, evaluated for carbon impact, and matched with local makers through transparent communication channels:
                 </p>
                 
-                {/* 4 Pillars Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-sm">
                   <div className="p-4 rounded-2xl glass-card bg-white/80 border border-[#10B981]/20 shadow-xs hover:shadow-md transition-shadow">
-                    <strong className="text-[#064E3B] block font-serif text-base mb-1">1. Sustainability</strong>
-                    <span className="text-xs text-[#0F231C]/75">Minimizing urban timber waste and ensuring responsible, long-term carbon storage in solid wood.</span>
+                    <strong className="text-[#064E3B] block font-serif text-base mb-1">Municipal Sync</strong>
+                    <span className="text-xs text-[#0F231C]/75">Regular arborist briefings and direct digital intake forms for rapid hazard felling coordination.</span>
                   </div>
                   <div className="p-4 rounded-2xl glass-card bg-white/80 border border-[#10B981]/20 shadow-xs hover:shadow-md transition-shadow">
-                    <strong className="text-[#064E3B] block font-serif text-base mb-1">2. Collaboration & Teamwork</strong>
-                    <span className="text-xs text-[#0F231C]/75">Uniting local governments, sawmills, arborists, design schools, and citizens into one shared chain.</span>
-                  </div>
-                  <div className="p-4 rounded-2xl glass-card bg-white/80 border border-[#10B981]/20 shadow-xs hover:shadow-md transition-shadow">
-                    <strong className="text-[#064E3B] block font-serif text-base mb-1">3. Innovation</strong>
-                    <span className="text-xs text-[#0F231C]/75">Finding effective, provable ways to turn removals into high-end furniture via our Design Banks.</span>
-                  </div>
-                  <div className="p-4 rounded-2xl glass-card bg-white/80 border border-[#10B981]/20 shadow-xs hover:shadow-md transition-shadow">
-                    <strong className="text-[#064E3B] block font-serif text-base mb-1">4. Community Impact</strong>
-                    <span className="text-xs text-[#0F231C]/75">Guaranteeing social and economic value, enhancing civic spaces, and supporting local artisan jobs.</span>
+                    <strong className="text-[#064E3B] block font-serif text-base mb-1">Citizen Education</strong>
+                    <span className="text-xs text-[#0F231C]/75">Transparent QR-coded tree passports placed on finished public benches and library installations.</span>
                   </div>
                 </div>
               </div>
