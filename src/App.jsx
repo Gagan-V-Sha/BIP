@@ -773,9 +773,10 @@ function VisualAssemblyStudio({
   setStudioEngraving,
   onReserve
 }) {
-  const [viewMode, setViewMode] = useState("isometric"); // 'isometric' | 'topdown'
+  const [viewCameraMode, setViewCameraMode] = useState("3d-perspective"); // '3d-perspective' | 'front-elevation' | 'top-grain'
   const [dragHover, setDragHover] = useState(false);
-  const [activeTabLayer, setActiveTabLayer] = useState("slabs"); // 'slabs' | 'legs' | 'finishes'
+  const [activeTabLayer, setActiveTabLayer] = useState("slabs"); // 'slabs' | 'legs' | 'finishes' | 'styles'
+  const [isHovering3D, setIsHovering3D] = useState(false);
 
   const currentStyleObj = STUDIO_STYLES.find(s => s.id === studioStyle) || STUDIO_STYLES[0];
   const currentLogObj = PROVENANCE_PRODUCTS.find(p => p.id === studioLog) || PROVENANCE_PRODUCTS[0];
@@ -789,47 +790,109 @@ function VisualAssemblyStudio({
     if (type === "style") setStudioStyle(itemId);
   };
 
+  // Wood Texture / Color mappings for realistic rendering based on selected rescued log
+  const getWoodTextureStyle = () => {
+    const species = currentLogObj.species.toLowerCase();
+    if (species.includes("oak")) {
+      return {
+        background: "linear-gradient(135deg, #A0522D 0%, #CD853F 45%, #8B4513 100%)",
+        borderColor: "#5C4033",
+        grainColor: "#5C4033"
+      };
+    } else if (species.includes("walnut")) {
+      return {
+        background: "linear-gradient(135deg, #4A3525 0%, #6E473B 50%, #3E2723 100%)",
+        borderColor: "#2D1E18",
+        grainColor: "#2D1E18"
+      };
+    } else if (species.includes("elm")) {
+      return {
+        background: "linear-gradient(135deg, #B86B3D 0%, #D27D46 45%, #8B4A2B 100%)",
+        borderColor: "#6B381C",
+        grainColor: "#6B381C"
+      };
+    } else if (species.includes("linden")) {
+      return {
+        background: "linear-gradient(135deg, #DEB887 0%, #E6D5AC 50%, #C8B085 100%)",
+        borderColor: "#A08A60",
+        grainColor: "#A08A60"
+      };
+    } else {
+      return {
+        background: "linear-gradient(135deg, #C19A6B 0%, #D2B48C 45%, #967117 100%)",
+        borderColor: "#6D5316",
+        grainColor: "#6D5316"
+      };
+    }
+  };
+
+  const woodStyle = getWoodTextureStyle();
+
+  // Finish optical sheen mapping
+  const getFinishSheenFilter = () => {
+    if (studioFinish === "matte-bio") return "contrast(102%) brightness(100%) saturate(105%)";
+    if (studioFinish === "raw-tung") return "contrast(115%) brightness(105%) saturate(135%) drop-shadow(0 20px 30px rgba(0,0,0,0.35))";
+    if (studioFinish === "smoked-hardwax") return "contrast(125%) brightness(88%) saturate(110%) sepia(25%)";
+    return "none";
+  };
+
   return (
-    <div className="glass-panel bg-white/95 rounded-3xl border-2 border-[#10B981]/40 p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-      {/* Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#10B981]/20 mb-6 relative z-10">
+    <div className="glass-panel bg-white/95 rounded-3xl border-2 border-[#10B981]/40 p-6 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+      {/* Top Header & 3D Camera Angles */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#10B981]/20 mb-8 relative z-10">
         <div>
-          <span className="text-[10px] uppercase font-bold tracking-wider text-[#059669] block flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-            <span>Interactive Visual Builder • Drag & Click Canvas</span>
+          <span className="text-xs uppercase font-bold tracking-wider text-[#059669] block flex items-center gap-1.5 mb-1">
+            <Sparkles className="w-4 h-4 text-[#F59E0B]" />
+            <span>Photorealistic 3D Customizer Studio • Live Material Physics</span>
           </span>
-          <h3 className="font-serif font-bold text-2xl text-[#0B1E17] mt-0.5">
-            Bespoke Assembly Canvas
+          <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#0B1E17]">
+            Realistic 3D Configuration Stage
           </h3>
+          <p className="text-xs text-[#0F231C]/70 mt-1">
+            Select an angle below or drag parts from the palette directly onto the 3D model.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-[#E8EFEB] p-1 rounded-xl border border-[#10B981]/30">
+        <div className="flex flex-wrap items-center gap-2 bg-[#E8EFEB] p-1.5 rounded-2xl border border-[#10B981]/30 shadow-inner">
           <button
             type="button"
-            onClick={() => setViewMode("isometric")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              viewMode === "isometric"
-                ? "bg-[#064E3B] text-white shadow-sm"
-                : "text-[#0B1E17] hover:bg-white/60"
+            onClick={() => setViewCameraMode("3d-perspective")}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              viewCameraMode === "3d-perspective"
+                ? "bg-[#064E3B] text-white shadow-md transform scale-[1.02]"
+                : "text-[#0B1E17] hover:bg-white/70"
             }`}
           >
-            📐 Front Joinery View
+            <span>🛋️ 3D Studio Perspective</span>
           </button>
           <button
             type="button"
-            onClick={() => setViewMode("topdown")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              viewMode === "topdown"
-                ? "bg-[#064E3B] text-white shadow-sm"
-                : "text-[#0B1E17] hover:bg-white/60"
+            onClick={() => setViewCameraMode("front-elevation")}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              viewCameraMode === "front-elevation"
+                ? "bg-[#064E3B] text-white shadow-md transform scale-[1.02]"
+                : "text-[#0B1E17] hover:bg-white/70"
             }`}
           >
-            🪵 Top-Down Slab View
+            <span>📐 Front Architecture</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewCameraMode("top-grain")}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              viewCameraMode === "top-grain"
+                ? "bg-[#064E3B] text-white shadow-md transform scale-[1.02]"
+                : "text-[#0B1E17] hover:bg-white/70"
+            }`}
+          >
+            <span>🪵 Aerial Grain View</span>
           </button>
         </div>
       </div>
 
-      {/* Visual Assembly Canvas Stage */}
+      {/* =====================================================================
+          REALISTIC 3D STUDIO STAGE & CAMERA VIEWPORT
+          ===================================================================== */}
       <div
         onDragOver={(e) => { e.preventDefault(); setDragHover(true); }}
         onDragLeave={() => setDragHover(false)}
@@ -844,144 +907,279 @@ function VisualAssemblyStudio({
             } catch {}
           }
         }}
-        className={`relative w-full h-72 sm:h-84 rounded-3xl border-2 transition-all duration-500 overflow-hidden flex items-center justify-center p-6 bg-gradient-to-b from-[#FAF8F5] via-[#E8EFEB]/80 to-[#D1FAE5]/40 shadow-inner ${
-          dragHover ? "border-[#F59E0B] bg-[#ECFDF5] scale-[1.01]" : "border-[#10B981]/30"
+        onMouseEnter={() => setIsHovering3D(true)}
+        onMouseLeave={() => setIsHovering3D(false)}
+        className={`relative w-full h-96 sm:h-[450px] rounded-3xl border-2 transition-all duration-500 overflow-hidden flex items-center justify-center p-6 bg-gradient-to-b from-[#FAF8F5] via-[#E8EFEB] to-[#D1FAE5]/30 shadow-inner [perspective:1400px] ${
+          dragHover ? "border-[#F59E0B] bg-[#ECFDF5] scale-[1.01]" : "border-[#10B981]/40"
         }`}
       >
-        {/* Background Grid & Forest Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(#10B981_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#10B981]/15 blur-3xl pointer-events-none" />
+        {/* Studio Lighting Backdrop & Radial Spotlights */}
+        <div className="absolute inset-0 bg-[radial-gradient(#10B981_1px,transparent_1px)] [background-size:32px_32px] opacity-20 pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-r from-[#FBBF24]/20 via-[#10B981]/15 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-20 rounded-full bg-black/10 blur-2xl pointer-events-none" />
 
-        {/* Dynamic Assembled Visual Illustration */}
-        <div className="relative z-10 w-full max-w-md mx-auto flex flex-col items-center justify-center transition-all duration-700">
-          {viewMode === "isometric" ? (
-            /* Isometric Front & Joinery Elevation */
-            <div className="relative w-full flex flex-col items-center">
-              {/* Layer 1: Slab Top */}
-              <div className="relative w-11/12 h-16 sm:h-20 rounded-2xl shadow-2xl border-2 border-[#92400E] flex items-center justify-between px-6 transition-all duration-500 transform hover:scale-102 cursor-pointer bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#92400E]">
-                <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#78350F_2px,transparent_2px)] [background-size:12px_12px] pointer-events-none" />
-                <div className="flex items-center gap-2 relative z-10 text-white font-serif font-bold text-xs sm:text-sm drop-shadow-md">
-                  <span>🪵 {currentLogObj.species} Top</span>
-                  <span className="text-[10px] font-mono bg-black/40 px-2 py-0.5 rounded-md border border-white/20">
-                    {currentFinishObj.tag}
+        {/* 3D Rotating Stage & Assembly Container */}
+        <div
+          style={{
+            transformStyle: "preserve-3d",
+            transform: viewCameraMode === "3d-perspective"
+              ? isHovering3D
+                ? "rotateX(14deg) rotateY(-18deg) rotateZ(1deg) scale(1.02)"
+                : "rotateX(18deg) rotateY(-14deg) rotateZ(0deg)"
+              : viewCameraMode === "front-elevation"
+              ? "rotateX(2deg) rotateY(0deg) scale(0.98)"
+              : "rotateX(52deg) rotateZ(-12deg) scale(0.95)",
+            filter: getFinishSheenFilter()
+          }}
+          className="relative z-10 w-full max-w-xl mx-auto transition-transform duration-700 ease-out flex flex-col items-center justify-center cursor-pointer"
+        >
+          {viewCameraMode !== "top-grain" ? (
+            /* =================================================================
+               3D PERSPECTIVE OR FRONT ELEVATION RENDERING
+               ================================================================= */
+            <div className="relative w-full flex flex-col items-center [transform-style:preserve-3d]">
+              
+              {/* Floating Real Photographic Furniture Model Card in 3D Space */}
+              <div 
+                style={{ transform: "translateZ(30px)" }}
+                className="w-full sm:w-11/12 bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-white/40 mb-6 flex items-center gap-4 transition-all duration-300 transform group"
+              >
+                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden shadow-md flex-shrink-0 relative border-2 border-[#10B981]/30">
+                  <img
+                    src={currentStyleObj.imageUrl}
+                    alt={currentStyleObj.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute top-1 right-1 bg-[#064E3B] text-[#FDE68A] text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
+                    3D Model
+                  </div>
+                </div>
+                <div className="space-y-1 text-left flex-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#059669] bg-[#ECFDF5] px-2 py-0.5 rounded border border-[#10B981]/20">
+                      {currentLogObj.species} • {currentFinishObj.tag}
+                    </span>
+                    <span className="text-xs font-bold font-mono text-[#0B1E17] bg-[#E8EFEB] px-2 py-0.5 rounded">
+                      {currentStyleObj.basePrice}
+                    </span>
+                  </div>
+                  <h4 className="font-serif font-bold text-base sm:text-lg text-[#0B1E17] line-clamp-1">
+                    {currentStyleObj.name}
+                  </h4>
+                  <p className="text-xs text-[#0F231C]/80 line-clamp-2 italic">
+                    Joined with {currentBaseObj.name} + {currentFinishObj.name}
+                  </p>
+                  <div className="flex items-center gap-2 pt-1 text-[11px] font-bold text-[#064E3B]">
+                    <span>📍 Provenance: {currentLogObj.origin}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* LAYER 1: 3D TIMBER SLAB TOP (With Realistic Grain & Edge Depth) */}
+              <div
+                style={{
+                  background: woodStyle.background,
+                  borderBottom: `14px solid ${woodStyle.borderColor}`,
+                  borderRight: `8px solid ${woodStyle.borderColor}`,
+                  transform: "translateZ(50px)"
+                }}
+                className="relative w-full sm:w-11/12 h-20 sm:h-24 rounded-2xl shadow-2xl flex items-center justify-between px-6 sm:px-8 transition-all duration-500 cursor-pointer group"
+              >
+                {/* Wood Grain Overlay Physics */}
+                <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#000000_2px,transparent_2px)] [background-size:12px_12px] rounded-2xl pointer-events-none" />
+                <div className="absolute inset-x-0 top-0 h-2 bg-white/25 rounded-t-2xl pointer-events-none" />
+
+                <div className="flex flex-col relative z-10 text-white drop-shadow-md text-left">
+                  <span className="font-serif font-bold text-sm sm:text-lg tracking-wide flex items-center gap-2">
+                    <span>🪵 {currentLogObj.name}</span>
+                    <span className="text-[10px] font-mono bg-black/50 text-[#FDE68A] px-2 py-0.5 rounded-full border border-white/20">
+                      NFC: {currentLogObj.passportId}
+                    </span>
+                  </span>
+                  <span className="text-[11px] text-white/90 font-mono mt-0.5">
+                    Surface: {currentFinishObj.name} ({currentFinishObj.tag})
                   </span>
                 </div>
-                {/* Embedded Brass Plaque */}
+
+                {/* LAYER 2: 3D EMBEDDED BRASS MEDALLION IN 3D SPACE */}
                 <div
+                  style={{ transform: "translateZ(25px)" }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const next = prompt("Customize your 3D engraved brass medallion text:", studioEngraving);
+                    if (next !== null) setStudioEngraving(next);
+                  }}
+                  title="Click to customize engraved brass medallion"
+                  className="relative z-20 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FFFBEB] via-[#FBBF24] to-[#B45309] text-[#0B1E17] font-mono font-extrabold text-xs shadow-2xl border-2 border-[#92400E] max-w-[180px] truncate hover:scale-105 transition-transform flex items-center gap-1.5 group-hover:ring-2 ring-white/50"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#92400E] flex-shrink-0" />
+                  <span className="truncate">{studioEngraving || "PROVENANCE PLAQUE"}</span>
+                </div>
+              </div>
+
+              {/* LAYER 3: REALISTIC ARCHITECTURAL JOINERY LEGS IN 3D SPACE */}
+              <div 
+                style={{ transform: "translateZ(15px)" }}
+                className="w-4/5 flex justify-between px-8 sm:px-14 -mt-3 relative z-0" 
+                title={`Active Base Architecture: ${currentBaseObj.name}`}
+              >
+                {studioBase === "trestle-steel" && (
+                  <>
+                    <div className="w-8 h-44 bg-gradient-to-b from-gray-700 via-gray-900 to-black rounded-b-xl transform -skew-x-12 shadow-2xl border-r-4 border-gray-600 flex flex-col items-center justify-center text-[9px] font-mono text-white/70 font-bold">
+                      <span>STEEL</span><span>X-BEAM</span>
+                    </div>
+                    <div className="w-8 h-44 bg-gradient-to-b from-gray-700 via-gray-900 to-black rounded-b-xl transform skew-x-12 shadow-2xl border-l-4 border-gray-600 flex flex-col items-center justify-center text-[9px] font-mono text-white/70 font-bold">
+                      <span>STEEL</span><span>X-BEAM</span>
+                    </div>
+                  </>
+                )}
+                {studioBase === "hardwood-carved" && (
+                  <>
+                    <div 
+                      style={{ background: woodStyle.background }}
+                      className="w-10 h-44 rounded-b-2xl border-4 border-[#5C4033] shadow-2xl flex flex-col items-center justify-between py-3 text-white text-[10px] font-serif font-bold drop-shadow-md"
+                    >
+                      <span>🪵</span><span>Mortise</span><span>Leg</span>
+                    </div>
+                    <div 
+                      style={{ background: woodStyle.background }}
+                      className="w-10 h-44 rounded-b-2xl border-4 border-[#5C4033] shadow-2xl flex flex-col items-center justify-between py-3 text-white text-[10px] font-serif font-bold drop-shadow-md"
+                    >
+                      <span>🪵</span><span>Tenon</span><span>Leg</span>
+                    </div>
+                  </>
+                )}
+                {studioBase === "ebonized-pedestal" && (
+                  <>
+                    <div className="w-14 h-44 bg-gradient-to-r from-black via-gray-800 to-black rounded-b-3xl shadow-2xl border-2 border-gray-700 flex items-center justify-center text-[9px] text-gray-300 font-mono font-bold">
+                      COLUMN
+                    </div>
+                    <div className="w-14 h-44 bg-gradient-to-r from-black via-gray-800 to-black rounded-b-3xl shadow-2xl border-2 border-gray-700 flex items-center justify-center text-[9px] text-gray-300 font-mono font-bold">
+                      COLUMN
+                    </div>
+                  </>
+                )}
+                {studioBase === "civic-anchor" && (
+                  <>
+                    <div className="w-16 h-44 bg-gradient-to-b from-gray-300 via-gray-400 to-gray-600 rounded-b-2xl shadow-2xl border-4 border-gray-200 flex flex-col items-center justify-center font-mono text-[9px] text-gray-900 font-extrabold">
+                      <span>CIVIC</span><span>ANCHOR</span>
+                    </div>
+                    <div className="w-16 h-44 bg-gradient-to-b from-gray-300 via-gray-400 to-gray-600 rounded-b-2xl shadow-2xl border-4 border-gray-200 flex flex-col items-center justify-center font-mono text-[9px] text-gray-900 font-extrabold">
+                      <span>CIVIC</span><span>ANCHOR</span>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* LAYER 4: STUDIO DIFFUSED FLOOR SHADOW PLANE */}
+              <div 
+                style={{ transform: "rotateX(80deg) translateZ(-60px)" }}
+                className="w-11/12 h-16 rounded-full bg-black/45 blur-2xl -mt-6"
+              />
+            </div>
+          ) : (
+            /* =================================================================
+               TOP-DOWN WOOD GRAIN & AERIAL PROVENANCE PERSPECTIVE
+               ================================================================= */
+            <div 
+              style={{
+                background: woodStyle.background,
+                border: `16px solid ${woodStyle.borderColor}`
+              }}
+              className="relative w-full max-w-lg h-64 sm:h-72 rounded-3xl shadow-2xl flex flex-col items-center justify-center p-8 transition-all duration-500 overflow-hidden text-white"
+            >
+              <div className="absolute inset-0 opacity-30 bg-[radial-gradient(#000000_3px,transparent_3px)] [background-size:20px_20px] pointer-events-none" />
+              <div className="absolute top-0 inset-x-0 h-4 bg-white/30 rounded-t-2xl pointer-events-none" />
+              
+              <div className="text-center relative z-10 space-y-3 bg-black/45 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl max-w-sm">
+                <span className="text-[11px] uppercase tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-white/15 text-[#FDE68A] border border-white/20 block w-fit mx-auto">
+                  🪵 TOP-DOWN TIMBER GRAIN PERSPECTIVE
+                </span>
+                <h4 className="font-serif text-2xl sm:text-3xl font-extrabold text-white drop-shadow-md">
+                  {currentLogObj.species}
+                </h4>
+                <p className="text-xs font-mono text-[#A7F3D0]">
+                  📍 Salvaged Origin: {currentLogObj.origin} ({currentLogObj.city})
+                </p>
+                <div 
                   onClick={(e) => {
                     e.stopPropagation();
                     const next = prompt("Customize brass medallion text:", studioEngraving);
                     if (next !== null) setStudioEngraving(next);
                   }}
-                  title="Click to edit custom brass engraving"
-                  className="relative z-10 px-2.5 py-1 rounded-md bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#D97706] text-[#0B1E17] font-mono font-extrabold text-[9px] shadow-md border border-[#92400E]/50 max-w-[140px] truncate hover:scale-105 transition-transform"
+                  className="inline-block mt-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFFBEB] via-[#FBBF24] to-[#B45309] text-[#0B1E17] font-mono font-black text-xs shadow-xl border border-yellow-600 cursor-pointer hover:scale-105 transition-transform"
                 >
-                  ⚜️ {studioEngraving || "PROVENANCE PLAQUE"}
-                </div>
-              </div>
-
-              {/* Layer 2: Interlocked Joinery Legs */}
-              <div className="w-4/5 flex justify-between px-8 sm:px-12 -mt-2 relative z-0" title={`Active Joinery Base: ${currentBaseObj.name}`}>
-                {studioBase === "trestle-steel" && (
-                  <>
-                    <div className="w-6 h-36 bg-gradient-to-b from-gray-700 via-gray-900 to-black rounded-b-lg transform -skew-x-12 shadow-xl border-r-2 border-gray-600 flex items-center justify-center text-[8px] font-mono text-white/50">X</div>
-                    <div className="w-6 h-36 bg-gradient-to-b from-gray-700 via-gray-900 to-black rounded-b-lg transform skew-x-12 shadow-xl border-l-2 border-gray-600 flex items-center justify-center text-[8px] font-mono text-white/50">X</div>
-                  </>
-                )}
-                {studioBase === "hardwood-carved" && (
-                  <>
-                    <div className="w-8 h-36 bg-gradient-to-b from-[#92400E] to-[#78350F] rounded-b-xl border-2 border-[#B45309] shadow-xl flex flex-col items-center justify-between py-2 text-[#FDE68A] text-[9px] font-serif"><span>Oak</span><span>Leg</span></div>
-                    <div className="w-8 h-36 bg-gradient-to-b from-[#92400E] to-[#78350F] rounded-b-xl border-2 border-[#B45309] shadow-xl flex flex-col items-center justify-between py-2 text-[#FDE68A] text-[9px] font-serif"><span>Oak</span><span>Leg</span></div>
-                  </>
-                )}
-                {studioBase === "ebonized-pedestal" && (
-                  <>
-                    <div className="w-4 h-36 bg-black rounded-b-sm shadow-2xl border-r border-gray-800" />
-                    <div className="w-4 h-36 bg-black rounded-b-sm shadow-2xl border-l border-gray-800" />
-                  </>
-                )}
-                {studioBase === "civic-anchor" && (
-                  <>
-                    <div className="w-12 h-36 bg-gradient-to-b from-gray-400 to-gray-600 rounded-b-2xl shadow-2xl border-2 border-gray-300 flex items-center justify-center font-mono text-[9px] text-gray-900 font-bold">BLOCK</div>
-                    <div className="w-12 h-36 bg-gradient-to-b from-gray-400 to-gray-600 rounded-b-2xl shadow-2xl border-2 border-gray-300 flex items-center justify-center font-mono text-[9px] text-gray-900 font-bold">BLOCK</div>
-                  </>
-                )}
-              </div>
-
-              {/* Shadow Base Floor */}
-              <div className="w-11/12 h-3 rounded-full bg-black/15 blur-md -mt-1" />
-            </div>
-          ) : (
-            /* Top-Down Slab View */
-            <div className="relative w-full max-w-md h-52 sm:h-60 rounded-3xl shadow-2xl border-4 border-[#92400E] flex flex-col items-center justify-center p-6 transition-all duration-500 overflow-hidden bg-gradient-to-br from-[#B45309] via-[#D97706] to-[#78350F]">
-              <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#78350F_3px,transparent_3px)] [background-size:16px_16px] pointer-events-none" />
-              
-              <div className="text-center relative z-10 space-y-2">
-                <span className="text-xs uppercase tracking-widest font-mono font-bold px-3 py-1 rounded-full bg-black/40 text-[#FDE68A] border border-white/20">
-                  TOP-DOWN SLAB PERSPECTIVE
-                </span>
-                <h4 className="font-serif text-2xl sm:text-3xl font-extrabold text-white drop-shadow-md">
-                  {currentLogObj.species}
-                </h4>
-                <p className="text-xs font-mono text-white/90">
-                  📍 Origin: {currentLogObj.origin} ({currentLogObj.city})
-                </p>
-                <div className="inline-block mt-3 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#D97706] text-[#0B1E17] font-mono font-black text-xs shadow-xl border border-black/20">
-                  ⚜️ Inlaid Brass Plaque: "{studioEngraving || "PROVENANCE EDITION"}"
+                  ⚜️ Click to Engrave Brass Medallion: "{studioEngraving || "PROVENANCE EDITION"}"
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Drag Drop Hint Badge */}
-        <div className="absolute bottom-3 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-[#064E3B] border border-[#10B981]/30 shadow-sm">
-          💡 Tip: Drag & drop parts below directly onto this canvas!
+        {/* Drag Drop & Sheen Status Floating Badges */}
+        <div className="absolute bottom-4 left-6 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-[#0B1E17] border border-[#10B981]/30 shadow-md flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse" />
+          <span>Optical Sheen: {currentFinishObj.name}</span>
+        </div>
+
+        <div className="absolute bottom-4 right-6 bg-[#064E3B] text-[#FDE68A] px-3.5 py-1.5 rounded-full text-xs font-bold shadow-md flex items-center gap-1.5">
+          <span>💡 Tip: Drag parts from the palette below right onto this 3D model!</span>
         </div>
       </div>
 
-      {/* Interactive Visual Parts Palette Bar */}
-      <div className="mt-6 pt-4 border-t border-[#10B981]/20">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#064E3B] flex items-center gap-1.5">
-            <Sliders className="w-3.5 h-3.5 text-[#D97706]" />
-            <span>Layer Palette: Click or Drag to Equip</span>
+      {/* =====================================================================
+          INTERACTIVE 3D PALETTE BAR (SELECT OR DRAG-AND-DROP TO EQUIP)
+          ===================================================================== */}
+      <div className="mt-8 pt-6 border-t border-[#10B981]/25">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#064E3B] flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-[#D97706]" />
+            <span>Interactive Material Palette: Click or Drag to Equip in 3D</span>
           </span>
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
               onClick={() => setActiveTabLayer("slabs")}
-              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                activeTabLayer === "slabs" ? "bg-[#064E3B] text-white" : "bg-[#E8EFEB] text-[#0B1E17]"
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTabLayer === "slabs" ? "bg-[#064E3B] text-white shadow-md transform scale-[1.03]" : "bg-[#E8EFEB] text-[#0B1E17] hover:bg-white"
               }`}
             >
-              🪵 Slabs (Logs)
+              🪵 Timber Slabs (5)
             </button>
             <button
               type="button"
               onClick={() => setActiveTabLayer("legs")}
-              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                activeTabLayer === "legs" ? "bg-[#064E3B] text-white" : "bg-[#E8EFEB] text-[#0B1E17]"
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTabLayer === "legs" ? "bg-[#064E3B] text-white shadow-md transform scale-[1.03]" : "bg-[#E8EFEB] text-[#0B1E17] hover:bg-white"
               }`}
             >
-              📐 Joinery Legs
+              📐 Joinery Legs (4)
             </button>
             <button
               type="button"
               onClick={() => setActiveTabLayer("finishes")}
-              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                activeTabLayer === "finishes" ? "bg-[#064E3B] text-white" : "bg-[#E8EFEB] text-[#0B1E17]"
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTabLayer === "finishes" ? "bg-[#064E3B] text-white shadow-md transform scale-[1.03]" : "bg-[#E8EFEB] text-[#0B1E17] hover:bg-white"
               }`}
             >
-              ✨ Finishes
+              ✨ Bio-Oil Finishes (3)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTabLayer("styles")}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTabLayer === "styles" ? "bg-[#064E3B] text-white shadow-md transform scale-[1.03]" : "bg-[#E8EFEB] text-[#0B1E17] hover:bg-white"
+              }`}
+            >
+              🛋️ Blueprints (6)
             </button>
           </div>
         </div>
 
         {/* Part Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-h-40 overflow-y-auto pr-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
           {activeTabLayer === "slabs" &&
-            PROVENANCE_PRODUCTS.slice(0, 4).map((log) => {
+            PROVENANCE_PRODUCTS.slice(0, 5).map((log) => {
               const isSelected = studioLog === log.id;
               return (
                 <div
@@ -991,18 +1189,18 @@ function VisualAssemblyStudio({
                     e.dataTransfer.setData("application/json", JSON.stringify({ type: "log", id: log.id }));
                   }}
                   onClick={() => setStudioLog(log.id)}
-                  className={`p-2.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md ${
                     isSelected
-                      ? "bg-[#0B1E17] text-white border-[#10B981] shadow-md"
-                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white"
+                      ? "bg-gradient-to-br from-[#0B1E17] to-[#064E3B] text-white border-[#10B981] scale-[1.02]"
+                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white hover:border-[#10B981]/50"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-mono text-[#FBBF24] font-bold truncate">{log.species}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#FBBF24] flex-shrink-0" />}
+                    <span className="text-[11px] font-mono text-[#FBBF24] font-bold truncate">{log.species}</span>
+                    {isSelected && <Check className="w-4 h-4 text-[#FBBF24] flex-shrink-0" />}
                   </div>
-                  <span className="text-[11px] font-bold truncate">{log.name.split(' ')[0]} Slab</span>
-                  <span className="text-[9px] text-[#10B981] font-mono mt-0.5">🔒 {log.carbonLocked.split(' ')[0]} kg CO₂</span>
+                  <span className="text-xs font-bold truncate">{log.name.split(' ')[0]} Slab</span>
+                  <span className="text-[10px] text-[#A7F3D0] font-mono mt-1 block">🔒 {log.carbonLocked.split(' ')[0]} kg CO₂</span>
                 </div>
               );
             })}
@@ -1018,18 +1216,18 @@ function VisualAssemblyStudio({
                     e.dataTransfer.setData("application/json", JSON.stringify({ type: "base", id: base.id }));
                   }}
                   onClick={() => setStudioBase(base.id)}
-                  className={`p-2.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md ${
                     isSelected
-                      ? "bg-[#0B1E17] text-white border-[#10B981] shadow-md"
-                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white"
+                      ? "bg-gradient-to-br from-[#0B1E17] to-[#064E3B] text-white border-[#10B981] scale-[1.02]"
+                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white hover:border-[#10B981]/50"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold uppercase text-[#FBBF24]">{base.tag.split(' ')[0]}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#FBBF24] flex-shrink-0" />}
+                    <span className="text-[11px] font-bold uppercase text-[#FBBF24]">{base.tag.split(' ')[0]}</span>
+                    {isSelected && <Check className="w-4 h-4 text-[#FBBF24] flex-shrink-0" />}
                   </div>
-                  <span className="text-[11px] font-bold truncate">{base.name.split('(')[0]}</span>
-                  <span className="text-[9px] text-gray-400 font-mono mt-0.5">Crafted Joinery</span>
+                  <span className="text-xs font-bold truncate">{base.name.split('(')[0]}</span>
+                  <span className="text-[10px] text-[#A7F3D0] font-mono mt-1 block">Architectural Joinery</span>
                 </div>
               );
             })}
@@ -1045,18 +1243,45 @@ function VisualAssemblyStudio({
                     e.dataTransfer.setData("application/json", JSON.stringify({ type: "finish", id: finish.id }));
                   }}
                   onClick={() => setStudioFinish(finish.id)}
-                  className={`p-2.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md ${
                     isSelected
-                      ? "bg-[#0B1E17] text-white border-[#10B981] shadow-md"
-                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white"
+                      ? "bg-gradient-to-br from-[#0B1E17] to-[#064E3B] text-white border-[#10B981] scale-[1.02]"
+                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white hover:border-[#10B981]/50"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-bold uppercase text-[#FBBF24]">{finish.tag}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#FBBF24] flex-shrink-0" />}
+                    <span className="text-[11px] font-bold uppercase text-[#FBBF24]">{finish.tag}</span>
+                    {isSelected && <Check className="w-4 h-4 text-[#FBBF24] flex-shrink-0" />}
                   </div>
-                  <span className="text-[11px] font-bold truncate">{finish.name.split('•')[0]}</span>
-                  <span className="text-[9px] text-[#10B981] mt-0.5">Zero-VOC Sealer</span>
+                  <span className="text-xs font-bold truncate">{finish.name.split('•')[0]}</span>
+                  <span className="text-[10px] text-[#A7F3D0] font-mono mt-1 block">Zero-VOC Sealer</span>
+                </div>
+              );
+            })}
+
+          {activeTabLayer === "styles" &&
+            STUDIO_STYLES.map((st) => {
+              const isSelected = studioStyle === st.id;
+              return (
+                <div
+                  key={st.id}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData("application/json", JSON.stringify({ type: "style", id: st.id }));
+                  }}
+                  onClick={() => setStudioStyle(st.id)}
+                  className={`p-3 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md ${
+                    isSelected
+                      ? "bg-gradient-to-br from-[#0B1E17] to-[#064E3B] text-white border-[#10B981] scale-[1.02]"
+                      : "bg-[#F4F8F5] text-[#0B1E17] border-[#10B981]/25 hover:bg-white hover:border-[#10B981]/50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[11px] font-mono text-[#FBBF24] font-bold truncate">{st.basePrice}</span>
+                    {isSelected && <Check className="w-4 h-4 text-[#FBBF24] flex-shrink-0" />}
+                  </div>
+                  <span className="text-xs font-bold truncate">{st.name.split(' ')[0]} Suite</span>
+                  <span className="text-[10px] text-[#A7F3D0] font-mono mt-1 block">{st.category.split(' ')[0]}</span>
                 </div>
               );
             })}
@@ -1064,14 +1289,14 @@ function VisualAssemblyStudio({
       </div>
 
       {/* Carbon Sequestered Badge & Action CTA */}
-      <div className="mt-6 pt-4 border-t border-[#10B981]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#064E3B] text-[#FBBF24] flex items-center justify-center font-bold text-lg shadow-md">
+      <div className="mt-8 pt-5 border-t border-[#10B981]/25 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-[#064E3B] text-[#FBBF24] flex items-center justify-center font-bold text-xl shadow-lg flex-shrink-0">
             🔒
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-[#064E3B] block">Guaranteed Circular Storage</span>
-            <span className="text-sm font-extrabold text-[#0B1E17] font-mono">
+            <span className="text-xs uppercase font-bold text-[#064E3B] block">Guaranteed Circular Storage</span>
+            <span className="text-base sm:text-lg font-extrabold text-[#0B1E17] font-mono">
               {currentLogObj.carbonLocked} Sequestered
             </span>
           </div>
@@ -1079,15 +1304,15 @@ function VisualAssemblyStudio({
 
         <div className="flex items-center gap-4 w-full sm:w-auto justify-end">
           <div className="text-right">
-            <span className="text-[10px] text-[#0F231C]/70 block font-bold">Estimated Base Price</span>
-            <span className="font-serif text-xl font-bold text-[#064E3B]">{currentStyleObj.basePrice}</span>
+            <span className="text-xs text-[#0F231C]/70 block font-bold">Estimated Base Price</span>
+            <span className="font-serif text-2xl font-bold text-[#064E3B]">{currentStyleObj.basePrice}</span>
           </div>
           <button
             onClick={onReserve}
-            className="py-3.5 px-6 rounded-full bg-gradient-to-r from-[#064E3B] via-[#059669] to-[#10B981] text-white font-serif font-bold text-sm shadow-xl hover:shadow-2xl shadow-[#064E3B]/25 hover:from-[#059669] hover:to-[#064E3B] transition-all cursor-pointer flex items-center gap-2 transform hover:-translate-y-0.5 flex-shrink-0"
+            className="py-4 px-8 rounded-full bg-gradient-to-r from-[#064E3B] via-[#059669] to-[#10B981] text-white font-serif font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl shadow-[#064E3B]/30 hover:from-[#059669] hover:to-[#064E3B] transition-all cursor-pointer flex items-center gap-2.5 transform hover:-translate-y-0.5 flex-shrink-0"
           >
-            <span>Lock & Reserve Canvas</span>
-            <ArrowRight className="w-4 h-4 text-[#FDE68A]" />
+            <span>Lock & Reserve 3D Design</span>
+            <ArrowRight className="w-5 h-5 text-[#FDE68A]" />
           </button>
         </div>
       </div>
@@ -1122,6 +1347,7 @@ export default function App() {
   const [activeWbsTab, setActiveWbsTab] = useState("all");
   const [activeCanvasModalOpen, setActiveCanvasModalOpen] = useState(false);
   const [activeNetworkModalOpen, setActiveNetworkModalOpen] = useState(false);
+  const [networkInlineZoom, setNetworkInlineZoom] = useState("readable"); // 'fit' | 'readable' | 'detail' | 'ultra'
   
   // Contact Form & Modal State
   const [contactAudience, setContactAudience] = useState("municipality");
@@ -2222,6 +2448,120 @@ export default function App() {
                   <strong className="text-[#064E3B] block mb-0.5">🔁 Continuity & Growth</strong>
                   Regional pilot expanding to national and European circular hubs.
                 </div>
+              </div>
+            </div>
+
+            {/* =====================================================================
+                OFFICIAL PROJECT NETWORK DIAGRAM (CRITICAL PATH ANALYSIS - 39.9 WEEKS)
+                ===================================================================== */}
+            <div className="mt-12 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-10 text-left shadow-2xl relative overflow-hidden animate-fadeIn">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-6 border-b border-[#10B981]/20">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0B1E17] text-white flex items-center justify-center shadow-lg flex-shrink-0">
+                    <Sparkles className="w-8 h-8 text-[#FDE68A]" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#059669] bg-[#ECFDF5] px-3 py-1 rounded-full block w-fit mb-1 border border-[#10B981]/30">
+                      Critical Path: 1 → 5 → 8 → 10 → 14 → 15 → 17 • Duration: 39.9 Weeks
+                    </span>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">
+                      Official CPA Project Network Diagram
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+                  <a
+                    href="/Network Diagram (1).pdf"
+                    download="Project_Network_Diagram_CPA.pdf"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white text-xs font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-1.5 cursor-pointer transform hover:-translate-y-0.5"
+                  >
+                    <span>📥 Download PDF (481 KB)</span>
+                  </a>
+                  <button
+                    onClick={() => setActiveNetworkModalOpen(true)}
+                    className="px-4 py-2 rounded-xl bg-[#0B1E17] hover:bg-[#064E3B] text-white text-xs font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-1.5 cursor-pointer transform hover:-translate-y-0.5"
+                  >
+                    <span>🔍 Fullscreen Modal</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Inline Zoom Controls Bar */}
+              <div className="mb-4 p-3 rounded-2xl bg-[#E8EFEB] border border-[#10B981]/30 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-[#0B1E17]">
+                <div className="flex items-center gap-2 text-[#064E3B]">
+                  <Sliders className="w-4 h-4 text-[#D97706]" />
+                  <span>👉 Instant Inline Viewport (No Click Needed):</span>
+                  <span className="font-normal text-[#0F231C]/80 hidden sm:inline">Scroll horizontally across the timeline to trace all 17 tasks.</span>
+                </div>
+
+                <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl shadow-xs border border-[#10B981]/20">
+                  <button
+                    type="button"
+                    onClick={() => setNetworkInlineZoom("fit")}
+                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                      networkInlineZoom === "fit" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
+                    }`}
+                  >
+                    Fit Screen
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNetworkInlineZoom("readable")}
+                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                      networkInlineZoom === "readable" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
+                    }`}
+                  >
+                    <span>⭐ 100% Readable</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNetworkInlineZoom("detail")}
+                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                      networkInlineZoom === "detail" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
+                    }`}
+                  >
+                    150% Detail
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNetworkInlineZoom("ultra")}
+                    className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                      networkInlineZoom === "ultra" ? "bg-[#064E3B] text-white shadow-sm" : "hover:bg-gray-100 text-gray-700"
+                    }`}
+                  >
+                    200% Ultra
+                  </button>
+                </div>
+              </div>
+
+              {/* Wide Horizontal Panning Viewport */}
+              <div 
+                className="relative rounded-2xl overflow-x-auto overflow-y-hidden border-2 border-[#10B981]/40 bg-[#FAF8F5] shadow-inner max-h-[580px] py-8 px-6 transition-all duration-300 custom-scrollbar cursor-grab active:cursor-grabbing"
+              >
+                <div className={`transition-all duration-300 mx-auto ${
+                  networkInlineZoom === "fit"
+                    ? "w-full max-w-full"
+                    : networkInlineZoom === "readable"
+                    ? "min-w-[1600px] sm:min-w-[2100px]"
+                    : networkInlineZoom === "detail"
+                    ? "min-w-[2400px] sm:min-w-[3000px]"
+                    : "min-w-[3400px] sm:min-w-[4200px]"
+                }`}>
+                  <img
+                    src="/network-diagram-highres.png"
+                    alt="Project Network Diagram CPA"
+                    className="w-full h-auto rounded-xl shadow-md border border-gray-200 bg-white p-2"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between text-xs text-[#0F231C]/80 bg-[#F4F8F5] p-4 rounded-xl border border-[#10B981]/20">
+                <span className="font-bold text-[#064E3B] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#D97706]" />
+                  <span>🚀 Zero Slack on Critical Path: Every key decision (NGO Reg → Municipal Auth → Sawmill → Manufacturing → Web/Media) directly controls project delivery.</span>
+                </span>
+                <span className="font-mono bg-white px-3 py-1 rounded-md border shadow-xs font-bold text-[#0B1E17]">Total Duration: 39.9 Weeks</span>
               </div>
             </div>
 
@@ -3499,64 +3839,6 @@ export default function App() {
             <p className="text-base sm:text-lg text-[#0F231C]/80 leading-relaxed">
               To guarantee seamless execution across European municipalities, our team (<strong className="text-[#064E3B] font-bold">Ade, Gagan, Tofael, Filip</strong>) has structured the initiative into 7 core WBS work packages and a lean volunteer setup budget.
             </p>
-
-            {/* =====================================================================
-                OFFICIAL PROJECT NETWORK DIAGRAM (CRITICAL PATH ANALYSIS - 39.9 WEEKS)
-                ===================================================================== */}
-            <div className="mt-10 mb-12 glass-card bg-white/95 rounded-3xl border-2 border-[#10B981]/35 p-6 sm:p-10 text-left shadow-2xl relative overflow-hidden animate-fadeIn">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 mb-6 border-b border-[#10B981]/20">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#0B1E17] text-white flex items-center justify-center shadow-lg flex-shrink-0">
-                    <Sparkles className="w-8 h-8 text-[#FDE68A]" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#059669] bg-[#ECFDF5] px-3 py-1 rounded-full block w-fit mb-1 border border-[#10B981]/30">
-                      Critical Path: 1 → 5 → 8 → 10 → 14 → 15 → 17 • Duration: 39.9 Weeks
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1E17]">
-                      Official CPA Project Network Diagram
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
-                  <a
-                    href="/Network Diagram (1).pdf"
-                    download="Project_Network_Diagram_CPA.pdf"
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
-                  >
-                    <span>📥 Download Original PDF (481 KB)</span>
-                  </a>
-                  <button
-                    onClick={() => setActiveNetworkModalOpen(true)}
-                    className="px-5 py-2.5 rounded-xl bg-[#0B1E17] hover:bg-[#064E3B] text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl transition-all flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
-                  >
-                    <span>🔍 Fullscreen High-Res Zoom</span>
-                  </button>
-                </div>
-              </div>
-
-              <div 
-                onClick={() => setActiveNetworkModalOpen(true)}
-                className="relative rounded-2xl overflow-hidden border-2 border-[#10B981]/30 bg-[#FAF8F5] cursor-pointer group shadow-inner max-h-[460px] flex items-center justify-center transition-all duration-300 hover:border-[#10B981]/60"
-              >
-                <img
-                  src="/network-diagram-highres.png"
-                  alt="Project Network Diagram CPA"
-                  className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
-                  <span className="px-6 py-3 rounded-full bg-white text-[#0B1E17] font-bold text-sm shadow-2xl flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                    🔍 Click to open crystal-clear fullscreen network viewer
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between text-xs text-[#0F231C]/80 bg-[#F4F8F5] p-4 rounded-xl border border-[#10B981]/20">
-                <span className="font-bold text-[#064E3B]">🚀 Zero Slack on Critical Path: Every key decision (NGO Reg → Municipal Auth → Sawmill → Manufacturing → Web/Media) directly controls project delivery.</span>
-                <span className="font-mono bg-white px-3 py-1 rounded-md border shadow-xs font-bold text-[#0B1E17]">Total Duration: 39.9 Weeks</span>
-              </div>
-            </div>
 
             {/* WBS Filter Tabs */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
